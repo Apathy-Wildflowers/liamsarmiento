@@ -5,6 +5,8 @@ toc: false
 
 Hello, I'm a master's student in environmental data science at UCSB!
 
+its currently stupid o clock
+
 This is a Quarto website.
 
 ill be valuable and then love will be real

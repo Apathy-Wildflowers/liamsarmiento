@@ -1,5 +1,5 @@
 ---
-title: Eaton and Palisades Fires in LA in false color imagery
+title: "Eaton and Palisades Fires in LA in false color imagery"
 jupyter:
   kernelspec:
     display_name: Python 3.11 (EDS220)

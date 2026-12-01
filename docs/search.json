@@ -2,9 +2,9 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "liamsarmiento",
+    "title": "About",
     "section": "",
-    "text": "This is a Quarto website.\nill be valuable and then love will be real\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
+    "text": "Hello, I’m a master’s student in environmental data science at UCSB!\nThis is a Quarto website.\nill be valuable and then love will be real\ni don’t love and no one does\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
   },
   {
     "objectID": "about.html",
@@ -12,5 +12,12 @@
     "title": "About",
     "section": "",
     "text": "About this site"
+  },
+  {
+    "objectID": "yuppers.html",
+    "href": "yuppers.html",
+    "title": "Rachel Miller",
+    "section": "",
+    "text": "This is where my bio will go!"
   }
 ]

@@ -1,9 +1,14 @@
 ---
-title: "liamsarmiento"
+title: "About"
+toc: false
 ---
+
+Hello, I'm a master's student in environmental data science at UCSB!
 
 This is a Quarto website.
 
 ill be valuable and then love will be real
+
+i don't love and no one does
 
 To learn more about Quarto websites visit <https://quarto.org/docs/websites>.

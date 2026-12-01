@@ -19,5 +19,19 @@
     "title": "Rachel Miller",
     "section": "",
     "text": "This is where my bio will go!"
+  },
+  {
+    "objectID": "LAFiresBlogPost.html",
+    "href": "LAFiresBlogPost.html",
+    "title": "Eaton and Palisades Fires in LA in false color imagery",
+    "section": "",
+    "text": "Author: Liam Sarmiento\nGithub link: https://github.com/Apathy-Wildflowers/eds220-hwk4"
+  },
+  {
+    "objectID": "LAFiresBlogPost.html#about",
+    "href": "LAFiresBlogPost.html#about",
+    "title": "Eaton and Palisades Fires in LA in false color imagery",
+    "section": "About",
+    "text": "About\n\nPurpose\nThis notebook shows the steps involved in creating a map in python of the 2025 Eaton and Palisades fires in Los Angeles overlayed on a false color imagery map, showing how data visualization can help with environmental monitoring.\n\n\nHighlights\nThe most important takeaways of this notebook are simple data wrangling of xarrays and raster data, using a mixture of geopandas, matplotlib, and xarray to graph data, and showing how false color imagery can let you see unknown changes in the landscape through other wavelengths\n\n\nAbout the data\nThis notebook uses data from Landsat, which is sattelite imagery that captures visible as well as infrared wavelengths to see invisible changes in the landscape. Boundaries for the 2025 Eaton and Palisades Fires were sourced from CAL FIRE.\n\n\nReferences\nMicrosoft planetary computer. (2025). Landsat Collection 2 Level-2. https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2\nCalifornia Department of Forestry and Fire Protection’s Fire and Resource Assessment Program. (2026). CAL FIRE. https://www.arcgis.com/home/item.html?id=c3c10388e3b24cec8a954ba10458039d#overview\n\n#Import all libraries\n\nimport os\nimport pandas as pd\nimport numpy as np\nimport geopandas as gpd\nimport matplotlib.pyplot as plt\nimport xarray as xr\nimport rioxarray as rio\nfrom matplotlib.patches import Patch"
   }
 ]

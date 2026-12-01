@@ -1,0 +1,285 @@
+---
+title: Eaton and Palisades Fires in LA in false color imagery
+jupyter:
+  kernelspec:
+    display_name: Python 3.11 (EDS220)
+    language: python
+    name: eds220-conda
+---
+
+
+
+Author: Liam Sarmiento
+
+Github link: https://github.com/Apathy-Wildflowers/eds220-hwk4
+
+## About
+
+### Purpose
+This notebook shows the steps involved in creating a map in python of the 2025 Eaton and Palisades fires in Los Angeles overlayed on a false color imagery map, showing how data visualization can help with environmental monitoring.
+
+### Highlights
+The most important takeaways of this notebook are simple data wrangling of xarrays and raster data, using a mixture of geopandas, matplotlib, and xarray to graph data, and showing how false color imagery can let you see unknown changes in the landscape through other wavelengths
+
+### About the data
+This notebook uses data from Landsat, which is sattelite imagery that captures visible as well as infrared wavelengths to see invisible changes in the landscape.
+Boundaries for the 2025 Eaton and Palisades Fires were sourced from CAL FIRE.
+
+### References
+Microsoft planetary computer. (2025). Landsat Collection 2 Level-2. https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2
+
+California Department of Forestry and Fire Protection's Fire and Resource Assessment Program. (2026). CAL FIRE. https://www.arcgis.com/home/item.html?id=c3c10388e3b24cec8a954ba10458039d#overview
+
+
+```{python}
+#Import all libraries
+
+import os
+import pandas as pd
+import numpy as np
+import geopandas as gpd
+import matplotlib.pyplot as plt
+import xarray as xr
+import rioxarray as rio
+from matplotlib.patches import Patch
+```
+
+# Fire perimeter data exploration
+
+```{python}
+# Load in eaton and palisades fire perimeter data
+eaton_fp = os.path.join('data','eaton_perimeter_20250121.geojson')
+eaton_fire = gpd.read_file(eaton_fp)
+
+palisades_fp = os.path.join('data','palisades_perimeter_20250121.geojson')
+palisades_fire = gpd.read_file(palisades_fp)
+```
+
+```{python}
+# Display eaton fire perimeter data
+eaton_fire
+```
+
+```{python}
+# Display palisades fire perimeter data
+palisades_fire.head()
+```
+
+```{python}
+# Datatype of eaton fire perimeter
+print(type(eaton_fire))
+
+#Dataframe shape
+print(eaton_fire.shape)
+
+# Datatype of each column
+print(eaton_fire.dtypes)
+```
+
+```{python}
+# Datatype of eaton fire perimeter
+print(type(palisades_fire))
+
+#Dataframe shape
+print(palisades_fire.shape)
+
+# Datatype of each column
+print(palisades_fire.dtypes)
+```
+
+```{python}
+#Check CRS of eaton fire data
+eaton_fire.crs
+```
+
+```{python}
+#Check CRS of palisades fire data
+palisades_fire.crs
+```
+
+```{python}
+palisades_fire.shape
+```
+
+```{python}
+print('Is eaton_fire geographic?: ', eaton_fire.crs.is_geographic)
+print('Is eaton_fire projected?: ', eaton_fire.crs.is_projected)
+```
+
+```{python}
+print('Is palisades_fire geographic?: ', palisades_fire.crs.is_geographic)
+print('Is palisades_fire projected?: ', palisades_fire.crs.is_projected)
+```
+
+The fire perimeters data uses the CRS: WGS 84 / Pseudo-Mercator and is geographic, not projected. Both fire perimeters have 1 row and 24 columns.
+
+# NetCDF data import and exploration
+
+```{python}
+#Load in LandSat data
+cdf_fp = os.path.join('data','landsat8-2025-02-23-palisades-eaton.nc')
+NetCDF = xr.open_dataset(cdf_fp)
+```
+
+```{python}
+#Look at LandSat data
+NetCDF
+```
+
+```{python}
+#Look at LandSat data for the red band
+NetCDF['red']
+```
+
+```{python}
+#Look at the green and blue band of LandSat Data
+NetCDF[['green','blue']]
+```
+
+```{python}
+NetCDF.coords
+```
+
+The variables contained within the landsat data are red, green, blue, nir08, swir22, and spatial_ref. The dimensions are (y: 1418, x: 2742) and the coordinates are in float64 and its units are in meters, the CRS is 
+EPSG:32611
+
+# Restoring geospatial information
+
+```{python}
+#a.
+NetCDF.rio.crs
+#NetCDF is not a geospatial object
+```
+
+```{python}
+#b.
+NetCDF.spatial_ref.crs_wkt
+#NetCDF is in EPSG 32611
+```
+
+```{python}
+#c.
+#Give the LandsatData the CRS of EPSG:32611 back
+LandsatData = NetCDF.rio.write_crs("epsg:32611")
+```
+
+```{python}
+#Check LandsatDat has obtained the correct CRS
+LandsatData.rio.crs
+```
+
+# True Color Image
+
+```{python}
+#a. #b.
+#Select only red, green, and blue bands and plot the image
+LandsatData[['red','green','blue']].to_dataarray().plot.imshow(robust=True)
+```
+
+```{python}
+#c.
+#Filter to blue band of landsat data
+LandsatData['blue'].isnull().sum()
+
+LandsatDataBlue = LandsatData['blue']
+
+#Find the locations of the NA values in the blue band
+locationsBlue = np.where(pd.isna(LandsatDataBlue))[0]
+locationsBlue
+```
+
+```{python}
+#Filter to red band in landsat data
+LandsatDataRed = LandsatData['red']
+
+#Find the locations of the NA values in the red band
+locationsRed = np.where(pd.isna(LandsatDataRed))[0]
+locationsRed
+```
+
+```{python}
+#Filter to green band in landsat data
+LandsatDataGreen = LandsatData['green']
+
+#Find the locations of the NA values in the green band
+locationsGreen = np.where(pd.isna(LandsatDataGreen))[0]
+locationsGreen
+```
+
+```{python}
+#d.
+#Blue band contains 109 NA's and the green band contains 1 NA
+
+#Replace na's in blue and green bands
+LandsatData['blue'] = LandsatData['blue'].fillna(0)
+LandsatData['green'] = LandsatData['green'].fillna(0)
+```
+
+```{python}
+#e.
+#Replot the data with NA's replaced with 0 to show no error message
+LandsatData[['red','green','blue']].to_dataarray().plot.imshow(robust=True)
+```
+
+#f.
+Part A wasn't able to show anything on the plot without the robust=True argument, but I would assume the first graph would have had less accurate color scaling, while the second graph doesn't show the error message after removing the NA values
+
+# False Color Image
+
+```{python}
+#Plot false color image with shortwave infrared, near infrared, and red bands plotted to the red, green and blue bands
+LandsatData[['swir22','nir08','red']].to_dataarray().plot.imshow(robust=True)
+```
+
+# Map
+
+```{python}
+# Project Eaton and Palisades to Landsat CRS
+eaton_fire = eaton_fire.to_crs('epsg:32611')
+palisades_fire = palisades_fire.to_crs('epsg:32611')
+```
+
+```{python}
+#Check all CRS's match
+print(eaton_fire.crs == palisades_fire.crs)
+print(eaton_fire.crs == LandsatData.rio.crs)
+```
+
+```{python}
+# Initialize empty figure
+fig, ax = plt.subplots()
+
+# Add data to axes
+LandsatData[['swir22','nir08','red']].to_dataarray().plot.imshow(robust=True)
+
+eaton_fire.plot(ax=ax,         # Add plot to axes
+                 alpha=0.5,     # Adjust transparency
+                 facecolor='none', edgecolor='blue'  # Update point color
+                 )
+palisades_fire.plot(ax=ax,         # Add plot to axes
+                 alpha=0.5,     # Adjust transparency
+                 facecolor='none', edgecolor='red'  # Update point color
+                 )
+
+LandsatData[['swir22','nir08','red']].to_dataarray().plot.imshow(robust=True)
+
+# Update axes 
+ax.set_title('Eaton and Palisades fire in False color (Shortwave infrared, Nearwave infrared, Red)')
+ax.set_xlabel('Longitude')
+ax.set_ylabel('Latitude')
+
+#Add fire legend
+plot_scale = [Patch(facecolor='none', edgecolor='blue',
+                    label='Eaton Fire'),
+             Patch(facecolor='none', edgecolor='red',
+                   label='Palisades Fire')]
+ax.legend(handles = plot_scale, loc = 'lower left')
+
+ax.axis('off')
+
+# Display figure
+plt.show()
+```
+
+The map displays the ares of the Eaton and Palisades fires in Los Angeles in false color. Here the false color imagery is moving the shortwave infrared and nearwave infrared bands to the red and green channel and the red wavelengths to the blue band so that we may see these infrared spectrums with our own eyes. We can see how green this image is, indicating lots of nearwave infrared on the map.
+

@@ -10,7 +10,7 @@ website:
         text: Home
       - about.qmd
       - yuppers.qmd
-      - docs/LAFiresBlogPost.html
+      - LAFiresBlogPost.qmd
 
 format:
   html:

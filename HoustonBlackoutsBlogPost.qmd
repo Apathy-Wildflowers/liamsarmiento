@@ -1,12 +1,12 @@
 ---
 title: "Houston Blackouts from 2021 Winter Storms"
-author: "Liam Sarmiento"
-date: 2026-22-11
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(warning = FALSE, message = FALSE)
 ```
+author: "Liam Sarmiento"
+date: 2026-22-11
 
 # Background
 In 2021, Houston, Texas experienced a series of winter storms, the intensity of which was influenced by climate change, and most likely was the cause of many blackouts of the area in that time. This analysis will use infrared sattelite data and distance to highways to identify which homes were most likely affected by these winter storms to blackout.

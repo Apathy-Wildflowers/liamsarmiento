@@ -11,6 +11,7 @@ website:
       - about.qmd
       - yuppers.qmd
       - LAFiresBlogPost.qmd
+      - HoustonBlackoutsBlogPost.qmd
 
 format:
   html:

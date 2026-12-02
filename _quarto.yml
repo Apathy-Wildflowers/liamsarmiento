@@ -9,7 +9,6 @@ website:
       - href: index.qmd
         text: Home
       - about.qmd
-      - yuppers.qmd
       - LAFiresBlogPost.qmd
       - HoustonBlackoutsBlogPost.qmd
 

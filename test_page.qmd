@@ -1,5 +1,5 @@
 ---
-title: "trash and fart"
+title: "test page"
 image: "images/IMG_4342.JPG"
 toc: false
 ---

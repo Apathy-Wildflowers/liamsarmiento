@@ -290,17 +290,15 @@ The map displays the ares of the Eaton and Palisades fires in Los Angeles in fal
 
 Import new necessary libraries (not repeating libraries already imported in Part 1)
 ```{python}
-# Rename rioxarray call to fit with new code
+# Rename packages call to fit with new code
 import rioxarray as rioxr
+import matplotlib.patches as mpatches
 
-# Import new code
+# Import more packages
 from shapely import box
-
-#pystac_client not detected
-
-#import pystac_client
-#import planetary_computer
-#from IPython.display import Image
+import pystac_client
+import planetary_computer
+from IPython.display import Image
 ```
 
 Import Eaton fire perimeter
@@ -315,3 +313,179 @@ print(eaton.crs)
 print(eaton.shape)
 eaton.plot()
 ```
+
+```{python}
+labels = pd.read_csv(os.path.join('data', 'io-lulc-9-class-labels.csv'))
+```
+
+Extract Eaton fire bounding box
+```{python}
+# Create list of bounding box coords for search in 4326 CRS
+eaton_bbox = list(eaton.to_crs('epsg:4326')
+                       .total_bounds
+                       )
+eaton_bbox
+```
+
+Search catalog for year of 2023
+
+```{python}
+# Open MPC data catalog
+catalog = pystac_client.Client.open(
+    "https://planetarycomputer.microsoft.com/api/stac/v1",
+    modifier=planetary_computer.sign_inplace,
+)
+
+# Search MPC catalog
+search = catalog.search(collections=['io-lulc-annual-v02'],
+                        bbox=eaton_bbox,
+                        datetime='2023')
+
+# Retrieve search items
+items = search.item_collection()
+print(f"Returned {len(items)} Items")
+items
+```
+
+Loop to find items
+```{python}
+for item in items:
+    print(item.id, item.properties['start_datetime'], item.properties['end_datetime'])
+```
+
+Display 2023 raster map
+```{python}
+# Select the 2023 map (the first item) and check it is the right one
+item = items[0]
+assert item.properties['start_datetime'].startswith('2023')
+print(item.id)
+
+# Display pre-rendered image
+Image(url=item.assets['rendered_preview'].href, width=600)
+```
+
+Explore raster
+```{python}
+# Access raster data from item
+lulc = rioxr.open_rasterio(item.assets['data'].href)
+lulc
+```
+
+Remove length 1 dimension and its coordinate
+```{python}
+lulc = lulc.squeeze('band', drop=True)
+print("Sizes of dimensions:", dict(lulc.sizes))
+print("Data type:", lulc.dtype)
+print("CRS:", lulc.rio.crs)
+```
+
+Visualize raster within CA state boundary
+
+```{python}
+# Create GeoDataFrame from raster bounding box
+lulc_bbox = gpd.GeoDataFrame(geometry = [box(*lulc.rio.bounds())],
+                             crs = lulc.rio.crs)
+
+ca = gpd.read_file(os.path.join('data',
+                                'ca_state_boundary',
+                                'ca_state_boundary.shp'))
+
+# ------------------------------------------------------------------
+# Plot raster boundary, fire perimeter, and CA boundary
+fig, ax = plt.subplots()
+ca.plot(ax=ax, color='white', edgecolor ='black')
+
+# Reproject lulc_bbox and fire perimeter to match CA crs
+lulc_bbox.to_crs(ca.crs).plot(ax=ax, alpha=0.3)
+eaton.to_crs(ca.crs).plot(ax=ax, color='red')
+
+plt.show()
+```
+
+Check raster's "no data" value
+```{python}
+print('No-data value: ', lulc.rio.nodata)
+```
+
+Clipping to bounding box vs clipping to geometry
+```{python}
+# Match CRSs and verify update
+eaton_match = eaton.to_crs(lulc.rio.crs)
+assert eaton_match.crs == lulc.rio.crs
+
+# Clip large raster to detailed geometry in two steps
+lulc_step1 = lulc.rio.clip_box(*eaton_match.total_bounds)
+lulc_step2 = lulc_step1.rio.clip(eaton_match.geometry)
+
+# ------------------------------------------------------
+fig, ax = plt.subplots(1, 2, figsize=(8, 4))
+
+# Plot the first clipped raster
+lulc_step1.plot(ax=ax[0])
+ax[0].set_title("Step 1: Clip to Bounding Box")
+ax[0].axis("off")
+
+# Plot the second clipped raster
+lulc_step2.plot(ax=ax[1])
+ax[1].set_title("Step 2: Clip to Detailed Geometry")
+ax[1].axis("off")
+
+plt.show()
+```
+
+Clip to bounding box and detailed geometry in single step
+```{python}
+lulc_clip = (lulc.rio.clip_box(*eaton_match.total_bounds)
+                 .rio.clip(eaton_match.geometry)
+                 )
+
+# Examine results
+lulc_clip.plot()
+```
+
+Check CRS and units of raster
+```{python}
+print('CRS:', lulc.rio.crs)
+print('Projected:', lulc.rio.crs.is_projected)
+print('Units:', lulc.rio.crs.linear_units)
+print('Resolution:', lulc.rio.resolution())
+```
+
+Check Eaton fire perimeter CRS
+```{python}
+eaton.crs
+```
+
+Compare original Eaton fire area vs Eaton fire matched CRS area
+```{python}
+print(f"Area in {eaton.crs.name}: {eaton.area.sum() / 1000**2:.1f} km²")
+print(f"Area in {eaton_match.crs.name}: {eaton_match.area.sum() / 1000**2:.1f} km²")
+```
+
+Label list to create categorical color map
+```{python}
+labels
+```
+
+Create color list of land use and plot onto Eaton Fire perimeter
+```{python}
+# Classes present in the clipped raster (without No Data)
+present = labels[labels['code'].isin(np.unique(lulc_clip)) & (labels['code'] != 0)]
+
+# One legend entry per class
+# zip() pairs up the colors and names: ('#419bdf', 'Water'), ('#397d49', 'Trees'), ...
+legend_entries = []
+for color, name in zip(present['color'], present['class_label']):
+    legend_entries.append(mpatches.Patch(color=color, label=name))
+
+fig, ax = plt.subplots(figsize=(8, 5))
+lulc_clip.plot(ax=ax,
+               levels=list(labels['code']) + [12],
+               colors=list(labels['color']),
+               add_colorbar=False)
+ax.legend(handles=legend_entries, loc='upper left', bbox_to_anchor=(1, 1))
+ax.set_title('Land cover within the Eaton Fire perimeter (2023)')
+ax.axis('off')
+plt.show()
+```
+

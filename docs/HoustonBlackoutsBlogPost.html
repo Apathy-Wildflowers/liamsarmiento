@@ -163,10 +163,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#background" id="toc-background" class="nav-link active" data-scroll-target="#background">Background</a></li>
+  <li><a href="#the-analysis" id="toc-the-analysis" class="nav-link" data-scroll-target="#the-analysis">The analysis</a></li>
+  <li><a href="#the-data" id="toc-the-data" class="nav-link" data-scroll-target="#the-data">The data</a></li>
+  <li><a href="#question" id="toc-question" class="nav-link" data-scroll-target="#question">Question</a></li>
   <li><a href="#identify-homes-impacted-by-blackouts" id="toc-identify-homes-impacted-by-blackouts" class="nav-link" data-scroll-target="#identify-homes-impacted-by-blackouts">Identify homes impacted by blackouts</a></li>
   <li><a href="#find-number-of-homes-impacted-by-blackouts" id="toc-find-number-of-homes-impacted-by-blackouts" class="nav-link" data-scroll-target="#find-number-of-homes-impacted-by-blackouts">Find number of homes impacted by blackouts</a></li>
   <li><a href="#map-of-homes-likely-affected-by-blackouts" id="toc-map-of-homes-likely-affected-by-blackouts" class="nav-link" data-scroll-target="#map-of-homes-likely-affected-by-blackouts">Map of homes likely affected by blackouts</a></li>
   <li><a href="#reflection" id="toc-reflection" class="nav-link" data-scroll-target="#reflection">Reflection</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
     </div>
@@ -192,10 +196,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>author: “Liam Sarmiento” date: 2026-22-11</p>
+<p>By: Liam Sarmiento Date: 2026-22-11</p>
 <section id="background" class="level1">
 <h1>Background</h1>
-<p>In 2021, Houston, Texas experienced a series of winter storms, the intensity of which was influenced by climate change, and most likely was the cause of many blackouts of the area in that time. This analysis will use infrared sattelite data and distance to highways to identify which homes were most likely affected by these winter storms to blackout.</p>
+<p>In 2021, a winter storm formed and travelled across North America from February 13th to the 17th. This cost an estimated $26.5 billion in damages (NOAA). Of the states affected, Texas experienced a disproportionate amount of negative effects, including countless blackouts from the storm. But in this analysis, we’re going to try to count those blackouts, in Houston, Texas!</p>
+</section>
+<section id="the-analysis" class="level1">
+<h1>The analysis</h1>
+<p>This analysis will use infrared sattelite data of night lights, roads, and home locations in Houston, Texas to identify which homes were most likely affected by these winter storms to blackout. This will be first done by creating a mask of which areas most liekly experienced a blackout based on where the lights dropped (by 200 nW cm-2sr-1 ), exlcluding areas near freeways (by 200 meters), and then identifying the homes that fall under both of these categories.</p>
+</section>
+<section id="the-data" class="level1">
+<h1>The data</h1>
+<p>The night light sattelite data comes from NASA’s Level-1 and Atmospheric Archive &amp; Distribution System Distributed Active Archive Center (LAADS DAAC) in 10x10 degree tiles. This was taken on two separate days, February 7, 2021 and February 16, 2021, and we are going to be measuring the change between the two to determine blackout area.</p>
+</section>
+<section id="question" class="level1">
+<h1>Question</h1>
+<p>How many</p>
 <p>Load Packages</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf) <span class="co"># vector data</span></span>
@@ -289,6 +305,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<p>Look how many lights went off comparing before and after the storm!</p>
 <p>Reclassify night light change raster to binary</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Find change in night lights from the 16th to the 7th</span></span>
@@ -427,7 +444,14 @@ Geodetic CRS:  WGS 84</code></pre>
 </section>
 <section id="reflection" class="level1">
 <h1>Reflection</h1>
-<p>The map shows homes likely affected by the 2021 winter storm in Houston, Texas. In our data wrangling and analysis, the basis for experiencing a blackout was a drop of more than 200 nW cm-2sr-1, but this might exclude homes that did experience did have blackouts without meeting this threshold of a drop. Cloud cover also limits our data to just 2 days that were before and after the storm, but can not give us the days immediately before or afterwards. We are also limited by the raster resolution, and if it was higher resolution the visual representation of the homes would also be better representative.</p>
+<p>The map shows homes likely affected by the 2021 winter storm in Houston, Texas. In our data wrangling and analysis, the basis for experiencing a blackout was a drop of more than 200 nW cm-2sr-1, but this might exclude homes that did experience did have blackouts without meeting this threshold of a drop. Cloud cover also limits our data to just 2 days that were before and after the storm, but can not give us the days immediately before or afterwards. We are also limited by the raster resolution, and if it was higher resolution the visual representation of the homes would also be better representative. Future direction might take this analysis not only from sattelite data, but also from electricity grid data as well to examine more percisely what homes were truly affected by the winter storm.</p>
+</section>
+<section id="references" class="level1">
+<h1>References</h1>
+<p>NASA’s Level-1 and Atmospheric Archive &amp; Distribution System Distributed Active Archive Center (LAADS DAAC) https://ladsweb.modaps.eosdis.nasa.gov/</p>
+<p>OpenStreetMap https://www.openstreetmap.org/#map=4/38.01/-95.84</p>
+<p>Extracted using geofabrik (https://download.geofabrik.de/) All relevant data https://drive.google.com/file/d/1bTk62xwOzBqWmmT791SbYbHxnCdjmBtw/view</p>
+<p>NOAA Natural Disaster Costs List https://www.ncei.noaa.gov/access/billions/events/US/1980-2022?disasters</p>
 
 
 </section>

@@ -21,7 +21,7 @@ This analysis will use infrared sattelite data of night lights, roads, and home 
 The night light sattelite data comes from NASA’s Level-1 and Atmospheric Archive & Distribution System Distributed Active Archive Center (LAADS DAAC) in 10x10 degree tiles. This was taken on two separate days, February 7, 2021 and February 16, 2021, and we are going to be measuring the change between the two to determine blackout area.
 
 # Question 
-How many 
+How many homes in Houston were experienced blackout by the 2021 winter storms, and what does this look like visualized on maps?
 
 Load Packages
 ```{r}

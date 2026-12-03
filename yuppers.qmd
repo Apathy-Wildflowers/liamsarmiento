@@ -1,5 +1,5 @@
 ---
-title: "Rachel Miller"
+title: "Liam Sarmiento"
 image: "images/Linkedin.JPG"
 toc: false
 about:
@@ -8,12 +8,12 @@ about:
     image-width: 17em
     links:
         - text: LinkedIn
-          href: www.linkedin.com/in/rachelclairemiller
+          href: https://www.linkedin.com/in/liam-sarmiento-107b77360/
           target: _blank
         - text: Email
-          href: mailto:rachelcmiller01@gmail.com
+          href: mailto:lsarmiento2235@gmail.com
         - text: GitHub
-          href: https://github.com/RachelMGitH
+          href: https://github.com/Apathy-Wildflowers
 ---
 
 This is where my bio will go!

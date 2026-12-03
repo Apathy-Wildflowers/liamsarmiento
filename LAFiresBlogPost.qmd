@@ -8,10 +8,13 @@ Author: Liam Sarmiento
 
 Github link: https://github.com/Apathy-Wildflowers/eds220-hwk4
 
-## About
-
 ### Purpose
-This notebook shows the steps involved in creating a map in python of the 2025 Eaton and Palisades fires in Los Angeles overlayed on a false color imagery map, showing how data visualization can help with environmental monitoring.
+This blog post explores the 2025 Eaton and Palisades fires, visualizing what the burned areas look like under false color sattellite imagery, as well as exploring the land cover statistics of the fires. The point of these exercises are to show the invisible change that took place from these fires, as well as apply various data manipulation techniques in python using a variety of different packages including pandas, geopandas, xarray, matplotlib, and numpy. Further, these techniques, packages, and data visualization are all important for enivornmental monitoring.
+
+This blog is split into two parts, the first of which shows the data manipulation, map creation, and analysis of the Eaton and Palisades Fires in false color imagery, and the second part explores the land cover statistics of the fires.
+
+# Eaton and Palisades Fires in LA in false color imagery
+## Part 1
 
 ### Highlights
 The most important takeaways of this notebook are simple data wrangling of xarrays and raster data, using a mixture of geopandas, matplotlib, and xarray to graph data, and showing how false color imagery can let you see unknown changes in the landscape through other wavelengths
@@ -278,3 +281,37 @@ plt.show()
 
 The map displays the ares of the Eaton and Palisades fires in Los Angeles in false color. Here the false color imagery is moving the shortwave infrared and nearwave infrared bands to the red and green channel and the red wavelengths to the blue band so that we may see these infrared spectrums with our own eyes. We can see how green this image is, indicating lots of nearwave infrared on the map.
 
+# Land Cover Statistics
+## Part 2
+
+### About the data
+
+### Analysis
+
+Import new necessary libraries (not repeating libraries already imported in Part 1)
+```{python}
+# Rename rioxarray call to fit with new code
+import rioxarray as rioxr
+
+# Import new code
+from shapely import box
+
+#pystac_client not detected
+
+#import pystac_client
+#import planetary_computer
+#from IPython.display import Image
+```
+
+Import Eaton fire perimeter
+```{python}
+eaton = gpd.read_file(os.path.join('data',
+                                   'Eaton_Perimeter_20250121',
+                                   'Eaton_Perimeter_20250121.shp')
+                                   )
+
+# Examine fire perimeter data
+print(eaton.crs)
+print(eaton.shape)
+eaton.plot()
+```

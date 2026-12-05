@@ -489,3 +489,324 @@ ax.axis('off')
 plt.show()
 ```
 
+### Exercise 1
+
+Get number of pixels per class in lulc_clip
+```{python}
+np.unique(lulc_clip, return_counts=True)
+```
+
+Create pix_counts with number of pixels for each 
+```{python}
+pix_counts = np.unique(lulc_clip, return_counts=True)
+pix_counts = pd.DataFrame(pix_counts)
+pix_counts = pix_counts.T
+pix_counts = pix_counts.rename(columns={pix_counts.columns[0]: "code"})
+pix_counts = pix_counts.rename(columns={pix_counts.columns[1]: "PixelCount"})
+```
+
+Use `labels` to add class names to pix_counts data frame
+```{python}
+pix_counts = pd.merge(pix_counts, labels, on='code', how='inner')
+pix_counts
+```
+
+Each pixel covers 10 x 10 = 100 m², and in our table it shows that built area covers 130282 pixels within the fire area, which means 130282 x 100 m^2 = 13028200 m^2 of built area burned, or 13.0282 km^2
+
+Store total number of pixels in total_pixels
+```{python}
+total_pixels = pix_counts['PixelCount'].sum()
+total_pixels
+```
+
+Add percentage column to pix_counts dataframe
+
+```{python}
+pix_counts['Percentage'] = (pix_counts['PixelCount'] / total_pixels) * 100
+
+pix_counts = pix_counts.sort_values(by='Percentage', ascending=True)
+```
+
+Remove unlabelled land use and land use under 1%
+```{python}
+LandUseFiltered = pix_counts[~pix_counts['class_label'].isin(['No Data', 'Water', 'Bare ground', 'Crops'])]
+
+# Recalcuate percentages
+total_pixels2 = LandUseFiltered['PixelCount'].sum()
+LandUseFiltered['Percentage'] = (LandUseFiltered['PixelCount'] / total_pixels2) * 100
+
+LandUseFiltered
+```
+
+Graph fire area by land use
+```{python}
+LandUseFiltered.plot.barh(x='class_label', y='Percentage', rot=0, color='mediumseagreen')
+plt.ylabel("Land Use")
+plt.xlabel("Percentage (%)")
+plt.title("Land cover within the Eaton Fire perimeter\n(2023, classes above 1%)")
+plt.show()
+```
+
+Total pixel count of the filtered land use
+```{python}
+LandUseFiltered['PixelCount'].sum()
+```
+
+Within the filtered land use, there is a total of 563022 pixels, which means 563022 pixels x 100 m^2 = 56302200 m^2 or 56.3022 km^2. This is very close to the area we got after matching the Eaton fire area to the retrieved raster, which was 56.9 km².
+
+### Repeating for Palisades fire
+
+Import Palisades fire perimeter
+```{python}
+palisades = gpd.read_file(os.path.join('data',
+                                   'Palisades_Perimeter_20250121',
+                                   'Palisades_Perimeter_20250121.shp')
+                                   )
+
+# Examine fire perimeter data
+print(palisades.crs)
+print(palisades.shape)
+palisades.plot()
+```
+
+Extract Palisades fire bounding box
+```{python}
+# Create list of bounding box coords for search in 4326 CRS
+palisades_bbox = list(palisades.to_crs('epsg:4326')
+                       .total_bounds
+                       )
+palisades_bbox
+```
+
+Search catalog for year of 2023
+
+```{python}
+# Open MPC data catalog
+catalog = pystac_client.Client.open(
+    "https://planetarycomputer.microsoft.com/api/stac/v1",
+    modifier=planetary_computer.sign_inplace,
+)
+
+# Search MPC catalog
+search = catalog.search(collections=['io-lulc-annual-v02'],
+                        bbox=palisades_bbox,
+                        datetime='2023')
+
+# Retrieve search items
+items = search.item_collection()
+print(f"Returned {len(items)} Items")
+items
+```
+
+Loop to find items
+```{python}
+for item in items:
+    print(item.id, item.properties['start_datetime'], item.properties['end_datetime'])
+```
+
+Display 2023 raster map
+```{python}
+# Select the 2023 map (the first item) and check it is the right one
+item = items[0]
+assert item.properties['start_datetime'].startswith('2023')
+print(item.id)
+
+# Display pre-rendered image
+Image(url=item.assets['rendered_preview'].href, width=600)
+```
+
+Explore raster
+```{python}
+# Access raster data from item
+lulc = rioxr.open_rasterio(item.assets['data'].href)
+lulc
+```
+
+Remove length 1 dimension and its coordinate
+```{python}
+lulc = lulc.squeeze('band', drop=True)
+print("Sizes of dimensions:", dict(lulc.sizes))
+print("Data type:", lulc.dtype)
+print("CRS:", lulc.rio.crs)
+```
+
+Visualize raster within CA state boundary
+
+```{python}
+# Create GeoDataFrame from raster bounding box
+lulc_bbox = gpd.GeoDataFrame(geometry = [box(*lulc.rio.bounds())],
+                             crs = lulc.rio.crs)
+
+ca = gpd.read_file(os.path.join('data',
+                                'ca_state_boundary',
+                                'ca_state_boundary.shp'))
+
+# ------------------------------------------------------------------
+# Plot raster boundary, fire perimeter, and CA boundary
+fig, ax = plt.subplots()
+ca.plot(ax=ax, color='white', edgecolor ='black')
+
+# Reproject lulc_bbox and fire perimeter to match CA crs
+lulc_bbox.to_crs(ca.crs).plot(ax=ax, alpha=0.3)
+palisades.to_crs(ca.crs).plot(ax=ax, color='red')
+
+plt.show()
+```
+
+Check raster's "no data" value
+```{python}
+print('No-data value: ', lulc.rio.nodata)
+```
+
+Clipping to bounding box vs clipping to geometry
+```{python}
+# Match CRSs and verify update
+palisades_match = palisades.to_crs(lulc.rio.crs)
+assert palisades_match.crs == lulc.rio.crs
+
+# Clip large raster to detailed geometry in two steps
+lulc_step1 = lulc.rio.clip_box(*palisades_match.total_bounds)
+lulc_step2 = lulc_step1.rio.clip(palisades_match.geometry)
+
+# ------------------------------------------------------
+fig, ax = plt.subplots(1, 2, figsize=(8, 4))
+
+# Plot the first clipped raster
+lulc_step1.plot(ax=ax[0])
+ax[0].set_title("Step 1: Clip to Bounding Box")
+ax[0].axis("off")
+
+# Plot the second clipped raster
+lulc_step2.plot(ax=ax[1])
+ax[1].set_title("Step 2: Clip to Detailed Geometry")
+ax[1].axis("off")
+
+plt.show()
+```
+
+Clip to bounding box and detailed geometry in single step
+```{python}
+lulc_clip = (lulc.rio.clip_box(*palisades_match.total_bounds)
+                 .rio.clip(palisades_match.geometry)
+                 )
+
+# Examine results
+lulc_clip.plot()
+```
+
+Check CRS and units of raster
+```{python}
+print('CRS:', lulc.rio.crs)
+print('Projected:', lulc.rio.crs.is_projected)
+print('Units:', lulc.rio.crs.linear_units)
+print('Resolution:', lulc.rio.resolution())
+```
+
+Check Palisades fire perimeter CRS
+```{python}
+palisades.crs
+```
+
+Compare original Palisades fire area vs Palisades fire matched CRS area
+```{python}
+print(f"Area in {palisades.crs.name}: {palisades.area.sum() / 1000**2:.1f} km²")
+print(f"Area in {palisades_match.crs.name}: {palisades_match.area.sum() / 1000**2:.1f} km²")
+```
+
+
+Create color list of land use and plot onto Palisades Fire perimeter
+```{python}
+# Classes present in the clipped raster (without No Data)
+present = labels[labels['code'].isin(np.unique(lulc_clip)) & (labels['code'] != 0)]
+
+# One legend entry per class
+# zip() pairs up the colors and names: ('#419bdf', 'Water'), ('#397d49', 'Trees'), ...
+legend_entries = []
+for color, name in zip(present['color'], present['class_label']):
+    legend_entries.append(mpatches.Patch(color=color, label=name))
+
+fig, ax = plt.subplots(figsize=(8, 5))
+lulc_clip.plot(ax=ax,
+               levels=list(labels['code']) + [12],
+               colors=list(labels['color']),
+               add_colorbar=False)
+ax.legend(handles=legend_entries, loc='upper left', bbox_to_anchor=(1, 1))
+ax.set_title('Land cover within the Palisades Fire perimeter (2023)')
+ax.axis('off')
+plt.show()
+```
+
+Get number of pixels per class in lulc_clip
+```{python}
+np.unique(lulc_clip, return_counts=True)
+```
+
+Create pix_counts_palisades with number of pixels for each 
+```{python}
+pix_counts_palisades = np.unique(lulc_clip, return_counts=True)
+pix_counts_palisades = pd.DataFrame(pix_counts_palisades)
+pix_counts_palisades = pix_counts_palisades.T
+pix_counts_palisades = pix_counts_palisades.rename(columns={pix_counts_palisades.columns[0]: "code"})
+pix_counts_palisades = pix_counts_palisades.rename(columns={pix_counts_palisades.columns[1]: "PixelCount"})
+```
+
+Use `labels` to add class names to pix_counts data frame
+```{python}
+pix_counts_palisades = pd.merge(pix_counts_palisades, labels, on='code', how='inner')
+pix_counts_palisades
+```
+
+Each pixel covers 10 x 10 = 100 m², and in our table it shows that built area covers 203132 pixels within the fire area, which means 203132 x 100 m^2 = 20313200 m^2 of built area burned, or 20.3132 km²
+
+Store total number of pixels in total_pixels
+```{python}
+total_pixels_palisades = pix_counts_palisades['PixelCount'].sum()
+total_pixels_palisades
+```
+
+Add percentage column to pix_counts dataframe
+
+```{python}
+pix_counts_palisades['Percentage'] = (pix_counts_palisades['PixelCount'] / total_pixels_palisades) * 100
+
+pix_counts_palisades = pix_counts_palisades.sort_values(by='Percentage', ascending=True)
+```
+
+Remove unlabelled land use and land use under 1%
+```{python}
+LandUseFiltered_Palisades = pix_counts_palisades[~pix_counts_palisades['class_label'].isin(['No Data', 'Water', 'Bare ground', 'Crops'])]
+
+# Recalcuate percentages
+total_pixels_palisades2 = LandUseFiltered_Palisades['PixelCount'].sum()
+LandUseFiltered_Palisades['Percentage'] = (LandUseFiltered_Palisades['PixelCount'] / total_pixels_palisades2) * 100
+
+LandUseFiltered_Palisades
+```
+
+Graph fire area by land use
+```{python}
+LandUseFiltered_Palisades.plot.barh(x='class_label', y='Percentage', rot=0, color='mediumseagreen')
+plt.ylabel("Land Use")
+plt.xlabel("Percentage (%)")
+plt.title("Land cover within the Palisades Fire perimeter\n(2023, classes above 1%)")
+plt.show()
+```
+
+Total pixel count of the filtered land use
+```{python}
+LandUseFiltered_Palisades['PixelCount'].sum()
+```
+
+Within the filtered land use, there is a total of 971575 pixels, which means 971575 pixels x 100 m^2 = 97157500 m^2 or 97.1575 km^2. This is very close to the area we got after matching the Eaton fire area to the retrieved raster, which was 97.3 km².
+
+While the Eaton fire covers a different raster area than the Palisades fire, their graphs of land use are extremely similar, with rangeland at around 50%, trees around 30% and built area at around 20%. This similarity may of risen from the fact that fire statistically prefers certain types of land use, combined with the fact that the mixture land use near these fires was very homogeneous.
+
+### Discussing land use statistics
+
+1. Almost a quarter of the Eaton Fire perimeter was built area. What does this tell you about where this fire burned?
+
+Almost one fourth of the Eaton Fire perimeter was built area, which means that for a quarter of the area this fire burned was city or suburban areas, presumably all houses. But because the land cover map is from 2023 and the fires burned in January 2025, the land use may have changed since those 2 years have past, such as the percentage of rangeland and built area increasing from urban development and farms expanding their territory.
+
+Looking at both graphs, rangeland covers roughly 50% of both perimeters,Reading the [dataset's documentation](https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02), it groups grass and scrub both into rangeland land use. This matters, especially for fire, because scrub is assumeably much more flammable than grass, and grouping them into a single category makes it unknown what percentage of rangeland was grass and how much was scrub.
+
+For further data analysis, to determine how bad the fires were, we could find out how many buildings were lost from the fire, but we would need data on exact number of buildings existing before and after the fires to extrapolate which ones were burned. We could also determine how severe the vegetated areas were burned by using sattelite imagery color and find out how badly each area (pixel) was burned by its color change.

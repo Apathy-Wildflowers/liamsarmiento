@@ -146,6 +146,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link active" href="./HoustonBlackoutsBlogPost.html" aria-current="page"> 
 <span class="menu-text">Houston Blackouts from 2021 Winter Storms</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./yuppers.html"> 
+<span class="menu-text">Liam Sarmiento</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -309,7 +313,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Reclassify night light change raster to binary</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Find change in night lights from the 16th to the 7th</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>NightLightChange <span class="ot">&lt;-</span> <span class="fu">rast</span>(NightLights2021_02_16) <span class="sc">-</span> <span class="fu">rast</span>(NightLights2021_02_07)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>NightLightChange <span class="ot">&lt;-</span> <span class="fu">rast</span>(NightLights2021_02_07) <span class="sc">-</span> <span class="fu">rast</span>(NightLights2021_02_16)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Reclassification matrix using 200 threshold</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>reclass_matrix <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="dv">200</span>, <span class="cn">NA</span>,</span>
@@ -400,9 +404,10 @@ Geodetic CRS:  WGS 84</code></pre>
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="fu">glue</span>(<span class="st">"Number of homes likely impacted by blackouts: {n_homes_blackout}"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Number of homes likely impacted by blackouts: 81686</code></pre>
+<pre><code>Number of homes likely impacted by blackouts: 157408</code></pre>
 </div>
 </div>
+<p>In our analysis based on change in light intensity and distance to roads, an estimated 157,408 homes expierienced blackouts from the 2021 winter storms.</p>
 </section>
 <section id="map-of-homes-likely-affected-by-blackouts" class="level1">
 <h1>Map of homes likely affected by blackouts</h1>

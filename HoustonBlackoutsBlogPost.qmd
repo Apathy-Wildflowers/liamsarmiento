@@ -120,7 +120,7 @@ Look how many lights went off comparing before and after the storm!
 Reclassify night light change raster to binary
 ```{r}
 # Find change in night lights from the 16th to the 7th
-NightLightChange <- rast(NightLights2021_02_16) - rast(NightLights2021_02_07)
+NightLightChange <- rast(NightLights2021_02_07) - rast(NightLights2021_02_16)
 
 #Reclassification matrix using 200 threshold
 reclass_matrix <- matrix(c(-Inf, 200, NA,
@@ -189,6 +189,8 @@ n_homes_blackout <- nrow(homes_in_blackout)
 
 glue("Number of homes likely impacted by blackouts: {n_homes_blackout}")
 ```
+
+In our analysis based on change in light intensity and distance to roads, an estimated 157,408 homes expierienced blackouts from the 2021 winter storms.
 
 # Map of homes likely affected by blackouts
 ```{r}

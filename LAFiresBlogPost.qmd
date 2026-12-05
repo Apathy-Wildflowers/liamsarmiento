@@ -803,8 +803,6 @@ While the Eaton fire covers a different raster area than the Palisades fire, the
 
 ### Discussing land use statistics
 
-1. Almost a quarter of the Eaton Fire perimeter was built area. What does this tell you about where this fire burned?
-
 Almost one fourth of the Eaton Fire perimeter was built area, which means that for a quarter of the area this fire burned was city or suburban areas, presumably all houses. But because the land cover map is from 2023 and the fires burned in January 2025, the land use may have changed since those 2 years have past, such as the percentage of rangeland and built area increasing from urban development and farms expanding their territory.
 
 Looking at both graphs, rangeland covers roughly 50% of both perimeters,Reading the [dataset's documentation](https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02), it groups grass and scrub both into rangeland land use. This matters, especially for fire, because scrub is assumeably much more flammable than grass, and grouping them into a single category makes it unknown what percentage of rangeland was grass and how much was scrub.

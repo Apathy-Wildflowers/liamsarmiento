@@ -1,0 +1,287 @@
+---
+title: "AQI, Land Use, and Geographic Region Trends"
+---
+Author: Liam Sarmiento
+Date: December 11, 2026
+
+
+Selected dataset: https://aqs.epa.gov/aqsweb/airdata/download_files.html#Annual
+
+https://eds-222-stats-f26.github.io/final-project.html
+
+https://www.arcgis.com/apps/mapviewer/index.html?webmap=f75eae4d5d6046b8b24f1d99415e44bd
+
+
+# Background
+
+In 1963, the U.S. passed the Clean Air Act to help control air pollution, which was also the same year the EPA was founded. The EPA went on to create the Air Quality Index (AQI), which is calculated using concentrations of major pollutants including particulate matter, ozone, carbon monoxide, nitrogen dioxide, and sulfur dioxide.
+
+With the threat of (climate change, human pollution bad) we must (understand trends in air quality)
+
+Here is our driving question:
+    **Do land uses have different trends overtime?**
+
+# About the data
+
+On the EPA website, you can access daily AQI data ranging back all the way from 1980 to 2026. Air quality is measured per site monitor, which also information of land use the monitor is on. We will also be using a map of California's physiographic regions to determine what geographic region a monitor is on.
+
+# Analysis outline
+
+First we will read in all the data of each daily AQI _____
+
+References: 
+https://www.pca.state.mn.us/air-water-land-climate/understanding-the-air-quality-index-aqi
+
+https://www.sciencedirect.com/science/article/abs/pii/S0039914023010111
+
+
+```{r}
+# Load Packages
+library(tidyverse)
+library(geosphere)
+library(sf)
+library(tmap)
+theme_set(theme_bw())
+```
+
+# Data Wranlging
+Read in data
+
+```{r}
+aqs_sites <- read.csv("data/aqs_sites.csv")
+
+aqi_daily_2026 <- read.csv("data/daily_aqi_by_county_2026.csv")
+aqi_daily_2025 <- read.csv("data/daily_aqi_by_county_2025.csv")
+aqi_daily_2024 <- read.csv("data/daily_aqi_by_county_2024.csv")
+aqi_daily_2023 <- read.csv("data/daily_aqi_by_county_2023.csv")
+aqi_daily_2022 <- read.csv("data/daily_aqi_by_county_2022.csv")
+aqi_daily_2021 <- read.csv("data/daily_aqi_by_county_2021.csv")
+aqi_daily_2020 <- read.csv("data/daily_aqi_by_county_2020.csv")
+aqi_daily_2019 <- read.csv("data/daily_aqi_by_county_2019.csv")
+aqi_daily_2018 <- read.csv("data/daily_aqi_by_county_2018.csv")
+aqi_daily_2017 <- read.csv("data/daily_aqi_by_county_2017.csv")
+aqi_daily_2016 <- read.csv("data/daily_aqi_by_county_2016.csv")
+aqi_daily_2015 <- read.csv("data/daily_aqi_by_county_2015.csv")
+aqi_daily_2014 <- read.csv("data/daily_aqi_by_county_2014.csv")
+aqi_daily_2013 <- read.csv("data/daily_aqi_by_county_2013.csv")
+aqi_daily_2012 <- read.csv("data/daily_aqi_by_county_2012.csv")
+aqi_daily_2011 <- read.csv("data/daily_aqi_by_county_2011.csv")
+aqi_daily_2010 <- read.csv("data/daily_aqi_by_county_2010.csv")
+aqi_daily_2009 <- read.csv("data/daily_aqi_by_county_2009.csv")
+aqi_daily_2008 <- read.csv("data/daily_aqi_by_county_2008.csv")
+aqi_daily_2007 <- read.csv("data/daily_aqi_by_county_2007.csv")
+aqi_daily_2006 <- read.csv("data/daily_aqi_by_county_2006.csv")
+aqi_daily_2005 <- read.csv("data/daily_aqi_by_county_2005.csv")
+aqi_daily_2004 <- read.csv("data/daily_aqi_by_county_2004.csv")
+aqi_daily_2003 <- read.csv("data/daily_aqi_by_county_2003.csv")
+aqi_daily_2002 <- read.csv("data/daily_aqi_by_county_2002.csv")
+aqi_daily_2001 <- read.csv("data/daily_aqi_by_county_2001.csv")
+aqi_daily_2000 <- read.csv("data/daily_aqi_by_county_2000.csv")
+aqi_daily_1999 <- read.csv("data/daily_aqi_by_county_1999.csv")
+aqi_daily_1998 <- read.csv("data/daily_aqi_by_county_1998.csv")
+aqi_daily_1997 <- read.csv("data/daily_aqi_by_county_1997.csv")
+aqi_daily_1996 <- read.csv("data/daily_aqi_by_county_1996.csv")
+aqi_daily_1995 <- read.csv("data/daily_aqi_by_county_1995.csv")
+aqi_daily_1994 <- read.csv("data/daily_aqi_by_county_1994.csv")
+aqi_daily_1993 <- read.csv("data/daily_aqi_by_county_1993.csv")
+aqi_daily_1992 <- read.csv("data/daily_aqi_by_county_1993.csv")
+aqi_daily_1991 <- read.csv("data/daily_aqi_by_county_1992.csv")
+aqi_daily_1990 <- read.csv("data/daily_aqi_by_county_1991.csv")
+aqi_daily_1989 <- read.csv("data/daily_aqi_by_county_1990.csv")
+aqi_daily_1988 <- read.csv("data/daily_aqi_by_county_1989.csv")
+aqi_daily_1987 <- read.csv("data/daily_aqi_by_county_1988.csv")
+aqi_daily_1986 <- read.csv("data/daily_aqi_by_county_1987.csv")
+aqi_daily_1985 <- read.csv("data/daily_aqi_by_county_1986.csv")
+aqi_daily_1984 <- read.csv("data/daily_aqi_by_county_1985.csv")
+aqi_daily_1983 <- read.csv("data/daily_aqi_by_county_1984.csv")
+aqi_daily_1983 <- read.csv("data/daily_aqi_by_county_1983.csv")
+aqi_daily_1982 <- read.csv("data/daily_aqi_by_county_1982.csv")
+aqi_daily_1981 <- read.csv("data/daily_aqi_by_county_1981.csv")
+aqi_daily_1980 <- read.csv("data/daily_aqi_by_county_1980.csv")
+
+# AQI bind part 1
+all_aqi_daily1 <- bind_rows(aqi_daily_2026, aqi_daily_2025, aqi_daily_2024, aqi_daily_2023, aqi_daily_2022, aqi_daily_2021, aqi_daily_2020, aqi_daily_2019, aqi_daily_2018, aqi_daily_2017, aqi_daily_2016, aqi_daily_2015, aqi_daily_2014, aqi_daily_2013, aqi_daily_2012, aqi_daily_2011, aqi_daily_2010, aqi_daily_2009, aqi_daily_2008, aqi_daily_2007)
+
+# Add all aqi data with `State.Code` as string (AQI bind part 2)
+all_aqi_daily2 <- bind_rows(aqi_daily_2006, aqi_daily_2005, aqi_daily_2004, aqi_daily_2003, aqi_daily_2002, aqi_daily_2001, aqi_daily_2000, aqi_daily_1999, aqi_daily_1998, aqi_daily_1997, aqi_daily_1996, aqi_daily_1995)
+
+# Remove all invalid state codes
+all_aqi_daily2 <- all_aqi_daily2 |>
+    filter(State.Code != "CC")
+
+# Turn `State.Code` into int data type to make mergeable
+all_aqi_daily2$State.Code <- as.integer(all_aqi_daily2$State.Code)
+
+# AQI bind part 3
+all_aqi_daily3 <- bind_rows(aqi_daily_1994, aqi_daily_1993, aqi_daily_1992, aqi_daily_1991, aqi_daily_1990, aqi_daily_1989, aqi_daily_1988, aqi_daily_1987, aqi_daily_1986, aqi_daily_1985, aqi_daily_1984, aqi_daily_1983, aqi_daily_1982, aqi_daily_1981, aqi_daily_1980)
+
+all_aqi_daily <- bind_rows(all_aqi_daily1, all_aqi_daily2, all_aqi_daily3)
+```
+
+Rename columns and add defining_site column
+```{r}
+aqs_sites <- aqs_sites |> 
+    rename(state_name = "State.Name") |> 
+    rename(county_name = "County.Name") |> 
+    rename(land_use = "Land.Use") |> 
+    rename(state_code = "State.Code") |> 
+    rename(county_code = "County.Code") |> 
+    rename(site_number = "Site.Number")
+
+# Add 4 digit padding to site_number
+aqs_sites$site_number <- sprintf("%04d", aqs_sites$site_number)
+
+# Add 3 digit padding to county_code
+aqs_sites$county_code <- sprintf("%03d", aqs_sites$county_code)
+
+# Add defining_site column 
+aqs_sites <- aqs_sites |> 
+    unite(col = "state_county_code", state_code, county_code, sep = "-", remove = FALSE) |> 
+    unite(col = "defining_site", state_county_code, site_number, sep = "-", remove = FALSE) 
+```
+
+
+Filter aqs_sites to only California and write into csv place into ArcGIS online
+```{r}
+# Filter to aqs_sites just to California
+aqs_sites_ca <- aqs_sites |> 
+    filter(state_name == "California")
+
+aqs_sites_ca |>
+  count(Datum, sort = TRUE)
+
+aqs_sites_ca_WGS84 <- aqs_sites_ca |> 
+    filter(Datum == "WGS84")
+aqs_sites_ca_NAD83 <- aqs_sites_ca |> 
+    filter(Datum == "NAD83")
+
+aqs_sites_ca_WGS84 <- aqs_sites_ca_WGS84 |> 
+    select(defining_site, land_use, Latitude, Longitude)
+aqs_sites_ca_NAD83 <- aqs_sites_ca_NAD83 |> 
+    select(defining_site, land_use, Latitude, Longitude)
+
+# Write aqs sites to csv to put into arcGIS online
+write.csv(aqs_sites_ca_WGS84, "aqs_sites_ca_WGS84.csv", row.names = FALSE)
+write.csv(aqs_sites_ca_NAD83, "aqs_sites_ca_NAD83.csv", row.names = FALSE)
+```
+
+Read back in aqs sites from physiographic ArcGIS join
+```{r}
+# Read back in aqs sites over physiographic regions
+aqs_sites_physiographic <- read.csv("data/aqs_sites_physiographic.csv")
+
+# Filter aqs_sites to just state_county, land_use
+aqs_sites_id <- aqs_sites_physiographic |> 
+    select(defining_site, land_use, SECTION_) |> 
+    rename(physiographic_region = "SECTION_")
+
+# Remove unknown and blank land use, also blighted and military (only 1 of each)
+aqs_sites_id <- aqs_sites_id |> 
+    filter(land_use != "UNKNOWN" & land_use != "" & land_use != "BLIGHTED AREAS" & land_use != "MILITARY RESERVATION" )
+```
+
+Add year column and join aqi_sites to all_aqi_daily
+```{r}
+# Create year column
+all_aqi_daily <- all_aqi_daily |> 
+    mutate(year = substr(Date, 1, 4)) |> 
+    mutate(year = as.double(year))
+
+# Mean AQI by year AND defining site
+
+all_aqi_annual_average <- all_aqi_daily |> 
+  group_by(year, Defining.Site) |>
+  summarise(site_avg = mean(AQI, na.rm = TRUE))
+
+# Join land use
+all_aqi_annual_average <- all_aqi_annual_average |> 
+    rename(defining_site = "Defining.Site")
+
+all_aqi_annual_average <- inner_join(all_aqi_annual_average, aqs_sites_id, by = join_by(defining_site))
+```
+
+```{r}
+# All land use categories
+unique(all_aqi_annual_average$land_use)
+
+# All physiographic regions
+unique(all_aqi_annual_average$physiographic_region)
+```
+
+Let's visualize our data against each variable:
+
+AQI vs land use
+```{r}
+# Create jitter plot
+ggplot(all_aqi_annual_average, aes(x = land_use, y = site_avg)) +
+  geom_jitter(alpha = 0.9, width = 0.2) +
+  labs(title = "AQI vs Land use (1980-2026)", x = "Land Use", y = "Average AQI",) +
+  theme(
+  axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))
+```
+
+
+
+AQI vs Physiographic region
+```{r}
+# Create jitter plot
+ggplot(all_aqi_annual_average, aes(x = physiographic_region, y = site_avg)) +
+  geom_jitter(alpha = 0.9, width = 0.2) +
+  labs(title = "AQI vs Physiographic Region (1980-2026)", x = "Physiographic Region", y = "Average AQI",) +
+  theme(
+  axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))
+```
+
+AQI vs Year
+```{r}
+# Create jitter plot
+ggplot(all_aqi_annual_average, aes(x = year, y = site_avg)) +
+  geom_jitter(alpha = 0.9, width = 0.2) +
+  labs(title = "AQI vs Year", x = "Year", y = "Average AQI",) +
+  theme(
+  axis.text.x = element_text(angle = 90, hjust = 1, vjust = 1))
+```
+
+# Analysis
+
+In our jitter plot of AQI vs. year, we saw that the spread of AQI slowly goes down has the year goes up, and there tend to be many outliers around 1999-2010. There are many small values, but few very large ones, so for our anlaysis, we're going to use gamma regression.
+
+Model:
+
+AQI ~ Gamma(μ,α)
+log(μ) = B0 + B1(Year) + B2(Land use) + B3()
+??????
+
+Make additive vs interactive model and run ANOVA test
+```{r}
+# Coerce the one observation of 0 into extremely small positive number
+all_aqi_annual_average$site_avg[all_aqi_annual_average$site_avg == 0] <- 0.01
+
+# Fit into additive model
+aqi_gamma_additive <- glm(
+    site_avg ~ year + land_use + physiographic_region,
+    family = Gamma(link = "log"),
+    data = all_aqi_annual_average
+)
+
+# Fit into interactive model
+aqi_gamma_interactive <- glm(
+    site_avg ~ year * land_use + physiographic_region,
+    family = Gamma(link = "log"),
+    data = all_aqi_annual_average
+)
+
+anova(aqi_gamma_additive, aqi_gamma_interactive)
+```
+
+Our ANOVA test gave us an F statistic of 5.5357 and p value of 0.000009837
+
+What does written linear model look like?
+How to interpret results?
+
+
+```{r}
+coef(summary(aqi_gamma_additive))
+
+coef(summary(aqi_gamma_interactive))
+```

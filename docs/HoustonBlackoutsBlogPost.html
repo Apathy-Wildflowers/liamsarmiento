@@ -6,6 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Liam Sarmiento">
+<meta name="dcterms.date" content="2026-12-11">
 
 <title>Houston Blackouts from 2021 Winter Storms – liamsarmiento</title>
 <style>
@@ -140,11 +142,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./LAFiresBlogPost.html"> 
-<span class="menu-text">Eaton and Palisades Fires in LA in false color imagery</span></a>
+<span class="menu-text">Eaton and Palisades Fires Impact</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./HoustonBlackoutsBlogPost.html" aria-current="page"> 
 <span class="menu-text">Houston Blackouts from 2021 Winter Storms</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./AQILandUseBlog.html"> 
+<span class="menu-text">AQI, Land Use, and Geographic Region Trends</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./yuppers.html"> 
@@ -167,9 +173,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#background" id="toc-background" class="nav-link active" data-scroll-target="#background">Background</a></li>
+  <li><a href="#motivation" id="toc-motivation" class="nav-link" data-scroll-target="#motivation">Motivation</a></li>
   <li><a href="#the-analysis" id="toc-the-analysis" class="nav-link" data-scroll-target="#the-analysis">The analysis</a></li>
   <li><a href="#the-data" id="toc-the-data" class="nav-link" data-scroll-target="#the-data">The data</a></li>
   <li><a href="#question" id="toc-question" class="nav-link" data-scroll-target="#question">Question</a></li>
+  <li><a href="#load-in-packages-and-read-in-data" id="toc-load-in-packages-and-read-in-data" class="nav-link" data-scroll-target="#load-in-packages-and-read-in-data">Load in packages and read in data</a></li>
+  <li><a href="#create-night-light-mask-of-pre-and-post-winter-storm" id="toc-create-night-light-mask-of-pre-and-post-winter-storm" class="nav-link" data-scroll-target="#create-night-light-mask-of-pre-and-post-winter-storm">Create night light mask of pre and post winter storm</a></li>
+  <li><a href="#create-night-light-change-mask-with-difference-in-light-pre-and-post-storm" id="toc-create-night-light-change-mask-with-difference-in-light-pre-and-post-storm" class="nav-link" data-scroll-target="#create-night-light-change-mask-with-difference-in-light-pre-and-post-storm">Create night light change mask with difference in light pre and post storm</a></li>
+  <li><a href="#identify-areas-within-200m-of-all-highways" id="toc-identify-areas-within-200m-of-all-highways" class="nav-link" data-scroll-target="#identify-areas-within-200m-of-all-highways">Identify areas within 200m of all highways</a></li>
   <li><a href="#identify-homes-impacted-by-blackouts" id="toc-identify-homes-impacted-by-blackouts" class="nav-link" data-scroll-target="#identify-homes-impacted-by-blackouts">Identify homes impacted by blackouts</a></li>
   <li><a href="#find-number-of-homes-impacted-by-blackouts" id="toc-find-number-of-homes-impacted-by-blackouts" class="nav-link" data-scroll-target="#find-number-of-homes-impacted-by-blackouts">Find number of homes impacted by blackouts</a></li>
   <li><a href="#map-of-homes-likely-affected-by-blackouts" id="toc-map-of-homes-likely-affected-by-blackouts" class="nav-link" data-scroll-target="#map-of-homes-likely-affected-by-blackouts">Map of homes likely affected by blackouts</a></li>
@@ -190,7 +201,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Liam Sarmiento </p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 11, 2026</p>
+    </div>
+  </div>
   
     
   </div>
@@ -200,22 +223,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>By: Liam Sarmiento Date: 2026-22-11</p>
+<p><img src="images/snowy-houston.jpeg" class="img-fluid" alt="Houston covered in snow, 2025"> Image by: <a href="https://www.foxweather.com/extreme-weather/video-houston-snow-winter-storm">David Maldonado</a></p>
 <section id="background" class="level1">
 <h1>Background</h1>
-<p>In 2021, a winter storm formed and travelled across North America from February 13th to the 17th. This cost an estimated $26.5 billion in damages (NOAA). Of the states affected, Texas experienced a disproportionate amount of negative effects, including countless blackouts from the storm. But in this analysis, we’re going to try to count those blackouts, in Houston, Texas!</p>
+<p>In 2021, a winter storm formed and travelled across North America from February 13th to the 17th. This cost an estimated $26.5 billion in damages <a href="https://www.ncei.noaa.gov/access/billions/events/US/1980-2022?disasters">(NOAA)</a>. Of the states affected, Texas experienced a disproportionate amount of negative effects, including countless blackouts from the storm because of parts of its power grid <a href="https://www.houstonpublicmedia.org/articles/infrastructure/2026/02/13/543232/texas-power-electricity-2021-winter-storm-ercot/">(Houston Public Media)</a>.</p>
+</section>
+<section id="motivation" class="level1">
+<h1>Motivation</h1>
+<p>With extreme weather events becoming more extreme and damaging as climate change worsens<a href="https://science.nasa.gov/climate-change/extreme-weather/">(NASA)</a>, its important to understand and quantify the effects these events have on our society. In this analysis, we will estimate the number of blackouts from the 2021 winter storms in Houston, Texas in order to further our understanding of how severe the effects of extreme winter storms have become from climate change.</p>
 </section>
 <section id="the-analysis" class="level1">
 <h1>The analysis</h1>
-<p>This analysis will use infrared sattelite data of night lights, roads, and home locations in Houston, Texas to identify which homes were most likely affected by these winter storms to blackout. This will be first done by creating a mask of which areas most liekly experienced a blackout based on where the lights dropped (by 200 nW cm-2sr-1 ), exlcluding areas near freeways (by 200 meters), and then identifying the homes that fall under both of these categories.</p>
+<p>This analysis will use infrared sattelite data of night lights, roads, and home locations in Houston, Texas to identify which homes were most likely affected by these winter storms to blackout. This will be first done by creating a mask of which areas most liekly experienced a blackout based on where the light brightness dropped (by 200 nW cm-2sr-1 ), exlcluding areas near freeways (within a 200 meter buffer), and then identifying the homes that fall under both of these categories.</p>
 </section>
 <section id="the-data" class="level1">
 <h1>The data</h1>
-<p>The night light sattelite data comes from NASA’s Level-1 and Atmospheric Archive &amp; Distribution System Distributed Active Archive Center (LAADS DAAC) in 10x10 degree tiles. This was taken on two separate days, February 7, 2021 and February 16, 2021, and we are going to be measuring the change between the two to determine blackout area.</p>
+<p>The night light sattelite data comes from <a href="https://ladsweb.modaps.eosdis.nasa.gov/">NASA’s Level-1 and Atmospheric Archive &amp; Distribution System Distributed Active Archive Center (LAADS DAAC)</a> in 10x10 degree tiles, and is raster data. This was taken on two separate days, February 7, 2021 and February 16, 2021, and we are going to be measuring the change between the two to determine blackout area. The road and houses data comes from <a href="https://planet.openstreetmap.org/">OpenStreetMap(OSM)</a>, and was retrieved with <a href="https://download.geofabrik.de/">geofabrik</a>. The road data reads in as shapefile Geopackage and the houses as points in a Geopackage.</p>
+<p>All necessary packages can be conviently downloaded from <a href="https://drive.google.com/file/d/1bTk62xwOzBqWmmT791SbYbHxnCdjmBtw/view">here</a>.</p>
 </section>
 <section id="question" class="level1">
 <h1>Question</h1>
 <p>How many homes in Houston were experienced blackout by the 2021 winter storms, and what does this look like visualized on maps?</p>
+</section>
+<section id="load-in-packages-and-read-in-data" class="level1">
+<h1>Load in packages and read in data</h1>
 <p>Load Packages</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf) <span class="co"># vector data</span></span>
@@ -229,7 +260,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(glue)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Create Night Light Change raster</p>
+<p>Load in Night Light rasters of February 7, 2021 and February 16, 2021</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>NightLights2021_02_07_Tile5 <span class="ot">&lt;-</span> <span class="fu">read_stars</span>(<span class="fu">here</span>(<span class="st">"data"</span>,<span class="st">"VNP46A1"</span>,<span class="st">"VNP46A1.A2021038.h08v05.001.2021039064328.tif"</span>))</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -243,8 +274,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>NightLights2021_02_16 <span class="ot">&lt;-</span> <span class="fu">st_mosaic</span>(NightLights2021_02_16_Tile5, NightLights2021_02_16_Tile6)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Boundingbox wrangling for 02_16 and 02_07</p>
+</section>
+<section id="create-night-light-mask-of-pre-and-post-winter-storm" class="level1">
+<h1>Create night light mask of pre and post winter storm</h1>
+<p>We will also create the bounding box around our night light data and create a mask that takes out unrealisitc brightness values (that are outside the range 0-1000)</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Create bounding box</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>bbox <span class="ot">&lt;-</span> <span class="fu">st_bbox</span>(<span class="fu">c</span>(<span class="at">xmin =</span> <span class="sc">-</span><span class="fl">96.5</span>, <span class="at">ymin =</span> <span class="dv">29</span>, <span class="at">xmax =</span> <span class="sc">-</span><span class="fl">94.5</span>, <span class="at">ymax =</span> <span class="fl">30.5</span>), <span class="at">crs =</span> <span class="fu">st_crs</span>(NightLights2021_02_16))</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -266,8 +302,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(combined_mask) <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="st">"February 7, 2021"</span>, <span class="st">"February 16, 2021"</span></span>
 <span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
-<p>Map of light intensities</p>
+<p>Visualize map of light intensities pre and post storm</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Map the combined raster to show lights pre and post storm</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_shape</span>(combined_mask)<span class="sc">+</span></span>
@@ -309,8 +346,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Look how many lights went off comparing before and after the storm!</p>
-<p>Reclassify night light change raster to binary</p>
+<p>Here we can see how many pixels went dark after the storm, especially at the outer edges, most likely due to the isolated nature of texas’s power grid. Let’s use this night light mask to figure out how many homes went dark in Houston.</p>
+</section>
+<section id="create-night-light-change-mask-with-difference-in-light-pre-and-post-storm" class="level1">
+<h1>Create night light change mask with difference in light pre and post storm</h1>
+<p>Here, we will create a raster of the difference in light between pre and post storm, along with reclassifying any value below 200 as NA and above 200 as 1, turning the raster into a binary and feeding it into our night light change raster. This marks any area with more than a 200 nW cm-2sr-1 change likely to have been affected due to the winter storm.</p>
+<p>Then we will crop the raster to our bounding box and reproject to our standard CRS 3083.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Find change in night lights from the 16th to the 7th</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>NightLightChange <span class="ot">&lt;-</span> <span class="fu">rast</span>(NightLights2021_02_07) <span class="sc">-</span> <span class="fu">rast</span>(NightLights2021_02_16)</span>
@@ -336,73 +377,57 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Reproject to CRS 3083</span></span>
 <span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>houston_lights <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(houston_lights, <span class="at">crs =</span> <span class="st">'EPSG:3083'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Identify areas within 200m of all highways</p>
+</section>
+<section id="identify-areas-within-200m-of-all-highways" class="level1">
+<h1>Identify areas within 200m of all highways</h1>
+<p>We will later exclude these areas within 200 meters of any highway as any light changes near highways are unlikely to have been cause by the winter storm.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in buildings data</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>buildings <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_read</span>(here<span class="sc">::</span><span class="fu">here</span>(</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"data"</span>, <span class="st">"gis_osm_buildings_a_free_1.gpkg"</span>), <span class="at">query =</span> <span class="st">"SELECT *</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="st">FROM gis_osm_buildings_a_free_1</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="st">WHERE (type IS NULL AND name IS NULL)</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="st">OR type IN ('residential', 'apartments', 'house', 'static_caravan', 'detached')"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Reading query `SELECT *
-FROM gis_osm_buildings_a_free_1
-WHERE (type IS NULL AND name IS NULL)
-OR type IN ('residential', 'apartments', 'house', 'static_caravan', 'detached')'
-from data source `/Users/123lookatme/Documents/liamsarmiento/data/gis_osm_buildings_a_free_1.gpkg' 
-  using driver `GPKG'
-Simple feature collection with 475941 features and 5 fields
-Geometry type: MULTIPOLYGON
-Dimension:     XY
-Bounding box:  xmin: -96.50055 ymin: 29.00344 xmax: -94.53285 ymax: 30.50393
-Geodetic CRS:  WGS 84</code></pre>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="st">OR type IN ('residential', 'apartments', 'house', 'static_caravan', 'detached')"</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in roads data</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>roads <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_read</span>(here<span class="sc">::</span><span class="fu">here</span>(</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"data"</span>, <span class="st">"gis_osm_roads_free_1.gpkg"</span>), <span class="at">query =</span> <span class="st">"SELECT * FROM gis_osm_roads_free_1 WHERE fclass='motorway'"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in roads data</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>roads <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_read</span>(here<span class="sc">::</span><span class="fu">here</span>(</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"data"</span>, <span class="st">"gis_osm_roads_free_1.gpkg"</span>), <span class="at">query =</span> <span class="st">"SELECT * FROM gis_osm_roads_free_1 WHERE fclass='motorway'"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Reading query `SELECT * FROM gis_osm_roads_free_1 WHERE fclass='motorway''
-from data source `/Users/123lookatme/Documents/liamsarmiento/data/gis_osm_roads_free_1.gpkg' 
-  using driver `GPKG'
-Simple feature collection with 6085 features and 10 fields
-Geometry type: LINESTRING
-Dimension:     XY
-Bounding box:  xmin: -96.50429 ymin: 29.00174 xmax: -94.39619 ymax: 30.50886
-Geodetic CRS:  WGS 84</code></pre>
-</div>
-</div>
-<p>Create 200m buffer around roads</p>
+<p>We’ll use <code>buffer()</code> to create 200m buffer around roads, and then filter the light change raster to what has most likely not been affected by highway lights.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Project roads to CRS 3083</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>roads <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(roads, <span class="at">crs =</span> <span class="dv">3083</span>)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Create 200 m buffer around roads</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>roads_buffer_200m <span class="ot">=</span> <span class="fu">st_union</span>(<span class="fu">st_buffer</span>(roads, <span class="at">dist =</span> <span class="dv">200</span>))</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>non_hw_lights <span class="ot">&lt;-</span> <span class="fu">st_difference</span>(houston_lights, roads_buffer_200m)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Project roads to CRS 3083</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>roads <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(roads, <span class="at">crs =</span> <span class="dv">3083</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Create 200 m buffer around roads</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>roads_buffer_200m <span class="ot">=</span> <span class="fu">st_union</span>(<span class="fu">st_buffer</span>(roads, <span class="at">dist =</span> <span class="dv">200</span>))</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>non_hw_lights <span class="ot">&lt;-</span> <span class="fu">st_difference</span>(houston_lights, roads_buffer_200m)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="identify-homes-impacted-by-blackouts" class="level1">
 <h1>Identify homes impacted by blackouts</h1>
+<p>Here we reproject buildings to our standard CRS 3083 and then identify buildings in likely blackout areas using <code>st_intersection()</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Project buildings to standard 3083 CRS</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>buildings <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(buildings, <span class="at">crs =</span> <span class="dv">3083</span>)</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Identify buildings in blackout areas</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>blackout_homes <span class="ot">&lt;-</span> <span class="fu">st_intersection</span>(buildings, non_hw_lights)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Project buildings to standard 3083 CRS</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>buildings <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(buildings, <span class="at">crs =</span> <span class="dv">3083</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Identify buildings in blackout areas</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>blackout_homes <span class="ot">&lt;-</span> <span class="fu">st_intersection</span>(buildings, non_hw_lights)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="find-number-of-homes-impacted-by-blackouts" class="level1">
 <h1>Find number of homes impacted by blackouts</h1>
+<p>To find the number of homes likely impacted by blackouts, we first use <code>st_filter()</code> on buildings with the input of non_hw_lights, which is the blackout mask of most likely caused by the winter storm, and then the row count of the filtered buildings gives us the estimated number of homes impacted by the winter storm into blackout.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Filter homes to blackout homes</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>homes_in_blackout <span class="ot">&lt;-</span> buildings <span class="sc">|&gt;</span> </span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_filter</span>(non_hw_lights)</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co">#Number of homes affected by blackout</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>n_homes_blackout <span class="ot">&lt;-</span> <span class="fu">nrow</span>(homes_in_blackout)</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="fu">glue</span>(<span class="st">"Number of homes likely impacted by blackouts: {n_homes_blackout}"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Filter homes to blackout homes</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>homes_in_blackout <span class="ot">&lt;-</span> buildings <span class="sc">|&gt;</span> </span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_filter</span>(non_hw_lights)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#Number of homes affected by blackout</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>n_homes_blackout <span class="ot">&lt;-</span> <span class="fu">nrow</span>(homes_in_blackout)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">glue</span>(<span class="st">"Number of homes likely impacted by blackouts: {n_homes_blackout}"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Number of homes likely impacted by blackouts: 157408</code></pre>
 </div>
@@ -411,33 +436,34 @@ Geodetic CRS:  WGS 84</code></pre>
 </section>
 <section id="map-of-homes-likely-affected-by-blackouts" class="level1">
 <h1>Map of homes likely affected by blackouts</h1>
+<p>Using <code>st_centroid()</code>, we first create points of all homes from <code>buildings</code> and then distinguish the affected homes from the unaffected homes to plot in our final map.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Create points for homes</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>all_homes <span class="ot">&lt;-</span> <span class="fu">st_centroid</span>(buildings)</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>unaffected_homes <span class="ot">&lt;-</span> all_homes[<span class="sc">!</span>all_homes<span class="sc">$</span>osm_id <span class="sc">%in%</span> blackout_homes<span class="sc">$</span>osm_id, ]</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>affected_homes <span class="ot">&lt;-</span> <span class="fu">st_centroid</span>(blackout_homes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Create points for homes</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>all_homes <span class="ot">&lt;-</span> <span class="fu">st_centroid</span>(buildings)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>unaffected_homes <span class="ot">&lt;-</span> all_homes[<span class="sc">!</span>all_homes<span class="sc">$</span>osm_id <span class="sc">%in%</span> blackout_homes<span class="sc">$</span>osm_id, ]</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>affected_homes <span class="ot">&lt;-</span> <span class="fu">st_centroid</span>(blackout_homes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Final Map</p>
+<p>Now let’s create our final map of homes experiencing winter storm blackout:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_basemap</span>(<span class="st">"OpenStreetMap"</span>) <span class="sc">+</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_shape</span>(roads) <span class="sc">+</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_lines</span>(<span class="at">col =</span> <span class="st">"orange3"</span>, <span class="at">lwd =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_shape</span>(unaffected_homes) <span class="sc">+</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_dots</span>(<span class="at">fill =</span> <span class="st">"green"</span>, <span class="at">size =</span> <span class="fl">0.01</span>, <span class="at">fill_alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_shape</span>(affected_homes) <span class="sc">+</span></span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_dots</span>(<span class="at">fill =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="fl">0.01</span>, <span class="at">fill_alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_add_legend</span>(</span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">type =</span> <span class="st">"symbols"</span>,</span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Blackout"</span>, <span class="st">"No Blackout"</span>),</span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="fu">c</span>(<span class="st">"red"</span>,<span class="st">"green"</span>),</span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">shape =</span> <span class="dv">21</span>,</span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">0.6</span>,</span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Homes"</span></span>
-<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_title</span>(<span class="st">"Homes likely affected by blackout from February 2021 Winter Storm (Houston)"</span>) <span class="sc">+</span></span>
-<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_legend</span>(<span class="at">type =</span> <span class="st">"lines"</span>, <span class="at">labels =</span> <span class="st">"Highways"</span>, <span class="at">col =</span> <span class="st">"orange3"</span>, <span class="at">lwd =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"right"</span>,<span class="st">"bottom"</span>), <span class="at">text.size =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"right"</span>,<span class="st">"top"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_basemap</span>(<span class="st">"OpenStreetMap"</span>) <span class="sc">+</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_shape</span>(roads) <span class="sc">+</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_lines</span>(<span class="at">col =</span> <span class="st">"orange3"</span>, <span class="at">lwd =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_shape</span>(unaffected_homes) <span class="sc">+</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_dots</span>(<span class="at">fill =</span> <span class="st">"green"</span>, <span class="at">size =</span> <span class="fl">0.01</span>, <span class="at">fill_alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_shape</span>(affected_homes) <span class="sc">+</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_dots</span>(<span class="at">fill =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="fl">0.01</span>, <span class="at">fill_alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_add_legend</span>(</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">type =</span> <span class="st">"symbols"</span>,</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Blackout"</span>, <span class="st">"No Blackout"</span>),</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="fu">c</span>(<span class="st">"red"</span>,<span class="st">"green"</span>),</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">shape =</span> <span class="dv">21</span>,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">0.6</span>,</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Homes"</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_title</span>(<span class="st">"Homes likely affected by blackout from February 2021 Winter Storm (Houston)"</span>) <span class="sc">+</span></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_legend</span>(<span class="at">type =</span> <span class="st">"lines"</span>, <span class="at">labels =</span> <span class="st">"Highways"</span>, <span class="at">col =</span> <span class="st">"orange3"</span>, <span class="at">lwd =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"right"</span>,<span class="st">"bottom"</span>), <span class="at">text.size =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"right"</span>,<span class="st">"top"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -455,8 +481,11 @@ Geodetic CRS:  WGS 84</code></pre>
 <h1>References</h1>
 <p>NASA’s Level-1 and Atmospheric Archive &amp; Distribution System Distributed Active Archive Center (LAADS DAAC) https://ladsweb.modaps.eosdis.nasa.gov/</p>
 <p>OpenStreetMap https://www.openstreetmap.org/#map=4/38.01/-95.84</p>
-<p>Extracted using geofabrik (https://download.geofabrik.de/) All relevant data https://drive.google.com/file/d/1bTk62xwOzBqWmmT791SbYbHxnCdjmBtw/view</p>
+<p>OSM Extracted using geofabrik (https://download.geofabrik.de/)</p>
+<p>All relevant data https://drive.google.com/file/d/1bTk62xwOzBqWmmT791SbYbHxnCdjmBtw/view</p>
 <p>NOAA Natural Disaster Costs List https://www.ncei.noaa.gov/access/billions/events/US/1980-2022?disasters</p>
+<p>Houston blackout damages (Houston Public Media) https://www.houstonpublicmedia.org/articles/infrastructure/2026/02/13/543232/texas-power-electricity-2021-winter-storm-ercot/</p>
+<p>Extreme Weather and Climate change (NASA) https://science.nasa.gov/climate-change/extreme-weather/</p>
 
 
 </section>

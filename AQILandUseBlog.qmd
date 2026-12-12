@@ -41,6 +41,7 @@ library(tidyverse)
 library(geosphere)
 library(sf)
 library(tmap)
+library(emmeans)
 theme_set(theme_bw())
 ```
 
@@ -285,3 +286,32 @@ coef(summary(aqi_gamma_additive))
 
 coef(summary(aqi_gamma_interactive))
 ```
+
+
+```{r}
+#Integrates interaction of land use and time
+# Combines multiple coeffien
+land_use_trends <- emtrends(aqi_gamma_interactive, ~ land_use, var = "year")
+land_use_trends |> 
+    as_tibble() |> 
+    mutate(land_use = fct_reorder(land_use, year.trend)) |> 
+    ggplot(aes(year.trend, land_use)) +
+    geom_pointrange(aes(xmin = lower.CL, xmax = upper.CL))
+
+# Comparing the expected AQI across land uses in 1980 and 2026
+land_use_expected <- emmeans(aqi_gamma_interactive, 
+~ land_use | year, 
+at = list(year = c(1980, 2026)))
+land_use_expected |> 
+    as_tibble() |> 
+    mutate(land_use = fct_reorder(land_use, emmean),
+    aqi_mean = exp(emmean),
+    aqi_lwr = exp(lower.CL),
+    aqi_upr = exp(upper.CL)) |> 
+    ggplot(aes(land_use, aqi_mean)) +
+    geom_pointrange(aes(ymin = aqi_lwr, ymax = aqi_upr)) +
+    facet_grid(cols = vars(year)) +
+    theme(axis.text.x = element_text(angle = 90))
+```
+The trend of resdiential category is built from 2 coef: year and residential
+residential:year

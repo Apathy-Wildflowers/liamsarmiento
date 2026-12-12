@@ -140,7 +140,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./LAFiresBlogPost.html"> 
-<span class="menu-text">Eaton and Palisades Fires in LA in false color imagery</span></a>
+<span class="menu-text">Eaton and Palisades Fires Impact</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./HoustonBlackoutsBlogPost.html"> 
@@ -245,156 +245,162 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   method                  from
   st_interpolate_aw.stars sf  </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(emmeans)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Welcome to emmeans.
+Caution: You lose important information if you filter this package's results.
+See '? untidy'</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="data-wranlging" class="level1">
 <h1>Data Wranlging</h1>
 <p>Read in data</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>aqs_sites <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/aqs_sites.csv"</span>)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>aqi_daily_2026 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2026.csv"</span>)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>aqi_daily_2025 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2025.csv"</span>)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>aqi_daily_2024 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2024.csv"</span>)</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>aqi_daily_2023 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2023.csv"</span>)</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>aqi_daily_2022 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2022.csv"</span>)</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>aqi_daily_2021 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2021.csv"</span>)</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>aqi_daily_2020 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2020.csv"</span>)</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>aqi_daily_2019 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2019.csv"</span>)</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>aqi_daily_2018 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2018.csv"</span>)</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>aqi_daily_2017 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2017.csv"</span>)</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>aqi_daily_2016 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2016.csv"</span>)</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>aqi_daily_2015 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2015.csv"</span>)</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>aqi_daily_2014 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2014.csv"</span>)</span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>aqi_daily_2013 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2013.csv"</span>)</span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>aqi_daily_2012 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2012.csv"</span>)</span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>aqi_daily_2011 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2011.csv"</span>)</span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>aqi_daily_2010 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2010.csv"</span>)</span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>aqi_daily_2009 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2009.csv"</span>)</span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>aqi_daily_2008 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2008.csv"</span>)</span>
-<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>aqi_daily_2007 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2007.csv"</span>)</span>
-<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>aqi_daily_2006 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2006.csv"</span>)</span>
-<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>aqi_daily_2005 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2005.csv"</span>)</span>
-<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>aqi_daily_2004 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2004.csv"</span>)</span>
-<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>aqi_daily_2003 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2003.csv"</span>)</span>
-<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>aqi_daily_2002 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2002.csv"</span>)</span>
-<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>aqi_daily_2001 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2001.csv"</span>)</span>
-<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>aqi_daily_2000 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2000.csv"</span>)</span>
-<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>aqi_daily_1999 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1999.csv"</span>)</span>
-<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>aqi_daily_1998 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1998.csv"</span>)</span>
-<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>aqi_daily_1997 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1997.csv"</span>)</span>
-<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>aqi_daily_1996 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1996.csv"</span>)</span>
-<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>aqi_daily_1995 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1995.csv"</span>)</span>
-<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>aqi_daily_1994 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1994.csv"</span>)</span>
-<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>aqi_daily_1993 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1993.csv"</span>)</span>
-<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>aqi_daily_1992 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1993.csv"</span>)</span>
-<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>aqi_daily_1991 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1992.csv"</span>)</span>
-<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>aqi_daily_1990 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1991.csv"</span>)</span>
-<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>aqi_daily_1989 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1990.csv"</span>)</span>
-<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>aqi_daily_1988 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1989.csv"</span>)</span>
-<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>aqi_daily_1987 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1988.csv"</span>)</span>
-<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>aqi_daily_1986 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1987.csv"</span>)</span>
-<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>aqi_daily_1985 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1986.csv"</span>)</span>
-<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>aqi_daily_1984 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1985.csv"</span>)</span>
-<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>aqi_daily_1983 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1984.csv"</span>)</span>
-<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>aqi_daily_1983 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1983.csv"</span>)</span>
-<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>aqi_daily_1982 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1982.csv"</span>)</span>
-<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>aqi_daily_1981 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1981.csv"</span>)</span>
-<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>aqi_daily_1980 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1980.csv"</span>)</span>
-<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a><span class="co"># AQI bind part 1</span></span>
-<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a>all_aqi_daily1 <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(aqi_daily_2026, aqi_daily_2025, aqi_daily_2024, aqi_daily_2023, aqi_daily_2022, aqi_daily_2021, aqi_daily_2020, aqi_daily_2019, aqi_daily_2018, aqi_daily_2017, aqi_daily_2016, aqi_daily_2015, aqi_daily_2014, aqi_daily_2013, aqi_daily_2012, aqi_daily_2011, aqi_daily_2010, aqi_daily_2009, aqi_daily_2008, aqi_daily_2007)</span>
-<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a><span class="co"># Add all aqi data with `State.Code` as string (AQI bind part 2)</span></span>
-<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a>all_aqi_daily2 <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(aqi_daily_2006, aqi_daily_2005, aqi_daily_2004, aqi_daily_2003, aqi_daily_2002, aqi_daily_2001, aqi_daily_2000, aqi_daily_1999, aqi_daily_1998, aqi_daily_1997, aqi_daily_1996, aqi_daily_1995)</span>
-<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove all invalid state codes</span></span>
-<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>all_aqi_daily2 <span class="ot">&lt;-</span> all_aqi_daily2 <span class="sc">|&gt;</span></span>
-<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(State.Code <span class="sc">!=</span> <span class="st">"CC"</span>)</span>
-<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a><span class="co"># Turn `State.Code` into int data type to make mergeable</span></span>
-<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a>all_aqi_daily2<span class="sc">$</span>State.Code <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(all_aqi_daily2<span class="sc">$</span>State.Code)</span>
-<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a><span class="co"># AQI bind part 3</span></span>
-<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a>all_aqi_daily3 <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(aqi_daily_1994, aqi_daily_1993, aqi_daily_1992, aqi_daily_1991, aqi_daily_1990, aqi_daily_1989, aqi_daily_1988, aqi_daily_1987, aqi_daily_1986, aqi_daily_1985, aqi_daily_1984, aqi_daily_1983, aqi_daily_1982, aqi_daily_1981, aqi_daily_1980)</span>
-<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a>all_aqi_daily <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(all_aqi_daily1, all_aqi_daily2, all_aqi_daily3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>aqs_sites <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/aqs_sites.csv"</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>aqi_daily_2026 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2026.csv"</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>aqi_daily_2025 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2025.csv"</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>aqi_daily_2024 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2024.csv"</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>aqi_daily_2023 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2023.csv"</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>aqi_daily_2022 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2022.csv"</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>aqi_daily_2021 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2021.csv"</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>aqi_daily_2020 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2020.csv"</span>)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>aqi_daily_2019 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2019.csv"</span>)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>aqi_daily_2018 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2018.csv"</span>)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>aqi_daily_2017 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2017.csv"</span>)</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>aqi_daily_2016 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2016.csv"</span>)</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>aqi_daily_2015 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2015.csv"</span>)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>aqi_daily_2014 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2014.csv"</span>)</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>aqi_daily_2013 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2013.csv"</span>)</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>aqi_daily_2012 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2012.csv"</span>)</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>aqi_daily_2011 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2011.csv"</span>)</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>aqi_daily_2010 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2010.csv"</span>)</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>aqi_daily_2009 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2009.csv"</span>)</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>aqi_daily_2008 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2008.csv"</span>)</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>aqi_daily_2007 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2007.csv"</span>)</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>aqi_daily_2006 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2006.csv"</span>)</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>aqi_daily_2005 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2005.csv"</span>)</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>aqi_daily_2004 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2004.csv"</span>)</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>aqi_daily_2003 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2003.csv"</span>)</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>aqi_daily_2002 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2002.csv"</span>)</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>aqi_daily_2001 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2001.csv"</span>)</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>aqi_daily_2000 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_2000.csv"</span>)</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>aqi_daily_1999 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1999.csv"</span>)</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>aqi_daily_1998 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1998.csv"</span>)</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>aqi_daily_1997 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1997.csv"</span>)</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>aqi_daily_1996 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1996.csv"</span>)</span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>aqi_daily_1995 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1995.csv"</span>)</span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>aqi_daily_1994 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1994.csv"</span>)</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>aqi_daily_1993 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1993.csv"</span>)</span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>aqi_daily_1992 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1993.csv"</span>)</span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>aqi_daily_1991 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1992.csv"</span>)</span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>aqi_daily_1990 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1991.csv"</span>)</span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>aqi_daily_1989 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1990.csv"</span>)</span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>aqi_daily_1988 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1989.csv"</span>)</span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>aqi_daily_1987 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1988.csv"</span>)</span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>aqi_daily_1986 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1987.csv"</span>)</span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>aqi_daily_1985 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1986.csv"</span>)</span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>aqi_daily_1984 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1985.csv"</span>)</span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>aqi_daily_1983 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1984.csv"</span>)</span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>aqi_daily_1983 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1983.csv"</span>)</span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>aqi_daily_1982 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1982.csv"</span>)</span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>aqi_daily_1981 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1981.csv"</span>)</span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>aqi_daily_1980 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/daily_aqi_by_county_1980.csv"</span>)</span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a><span class="co"># AQI bind part 1</span></span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a>all_aqi_daily1 <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(aqi_daily_2026, aqi_daily_2025, aqi_daily_2024, aqi_daily_2023, aqi_daily_2022, aqi_daily_2021, aqi_daily_2020, aqi_daily_2019, aqi_daily_2018, aqi_daily_2017, aqi_daily_2016, aqi_daily_2015, aqi_daily_2014, aqi_daily_2013, aqi_daily_2012, aqi_daily_2011, aqi_daily_2010, aqi_daily_2009, aqi_daily_2008, aqi_daily_2007)</span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a><span class="co"># Add all aqi data with `State.Code` as string (AQI bind part 2)</span></span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a>all_aqi_daily2 <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(aqi_daily_2006, aqi_daily_2005, aqi_daily_2004, aqi_daily_2003, aqi_daily_2002, aqi_daily_2001, aqi_daily_2000, aqi_daily_1999, aqi_daily_1998, aqi_daily_1997, aqi_daily_1996, aqi_daily_1995)</span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove all invalid state codes</span></span>
+<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a>all_aqi_daily2 <span class="ot">&lt;-</span> all_aqi_daily2 <span class="sc">|&gt;</span></span>
+<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(State.Code <span class="sc">!=</span> <span class="st">"CC"</span>)</span>
+<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a><span class="co"># Turn `State.Code` into int data type to make mergeable</span></span>
+<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a>all_aqi_daily2<span class="sc">$</span>State.Code <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(all_aqi_daily2<span class="sc">$</span>State.Code)</span>
+<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-65"><a href="#cb10-65" aria-hidden="true" tabindex="-1"></a><span class="co"># AQI bind part 3</span></span>
+<span id="cb10-66"><a href="#cb10-66" aria-hidden="true" tabindex="-1"></a>all_aqi_daily3 <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(aqi_daily_1994, aqi_daily_1993, aqi_daily_1992, aqi_daily_1991, aqi_daily_1990, aqi_daily_1989, aqi_daily_1988, aqi_daily_1987, aqi_daily_1986, aqi_daily_1985, aqi_daily_1984, aqi_daily_1983, aqi_daily_1982, aqi_daily_1981, aqi_daily_1980)</span>
+<span id="cb10-67"><a href="#cb10-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-68"><a href="#cb10-68" aria-hidden="true" tabindex="-1"></a>all_aqi_daily <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(all_aqi_daily1, all_aqi_daily2, all_aqi_daily3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Rename columns and add defining_site column</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>aqs_sites <span class="ot">&lt;-</span> aqs_sites <span class="sc">|&gt;</span> </span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">state_name =</span> <span class="st">"State.Name"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">county_name =</span> <span class="st">"County.Name"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">land_use =</span> <span class="st">"Land.Use"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">state_code =</span> <span class="st">"State.Code"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">county_code =</span> <span class="st">"County.Code"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">site_number =</span> <span class="st">"Site.Number"</span>)</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Add 4 digit padding to site_number</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>aqs_sites<span class="sc">$</span>site_number <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"%04d"</span>, aqs_sites<span class="sc">$</span>site_number)</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Add 3 digit padding to county_code</span></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>aqs_sites<span class="sc">$</span>county_code <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"%03d"</span>, aqs_sites<span class="sc">$</span>county_code)</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Add defining_site column </span></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>aqs_sites <span class="ot">&lt;-</span> aqs_sites <span class="sc">|&gt;</span> </span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">unite</span>(<span class="at">col =</span> <span class="st">"state_county_code"</span>, state_code, county_code, <span class="at">sep =</span> <span class="st">"-"</span>, <span class="at">remove =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">unite</span>(<span class="at">col =</span> <span class="st">"defining_site"</span>, state_county_code, site_number, <span class="at">sep =</span> <span class="st">"-"</span>, <span class="at">remove =</span> <span class="cn">FALSE</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>aqs_sites <span class="ot">&lt;-</span> aqs_sites <span class="sc">|&gt;</span> </span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">state_name =</span> <span class="st">"State.Name"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">county_name =</span> <span class="st">"County.Name"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">land_use =</span> <span class="st">"Land.Use"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">state_code =</span> <span class="st">"State.Code"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">county_code =</span> <span class="st">"County.Code"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">site_number =</span> <span class="st">"Site.Number"</span>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Add 4 digit padding to site_number</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>aqs_sites<span class="sc">$</span>site_number <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"%04d"</span>, aqs_sites<span class="sc">$</span>site_number)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Add 3 digit padding to county_code</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>aqs_sites<span class="sc">$</span>county_code <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"%03d"</span>, aqs_sites<span class="sc">$</span>county_code)</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Add defining_site column </span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>aqs_sites <span class="ot">&lt;-</span> aqs_sites <span class="sc">|&gt;</span> </span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">unite</span>(<span class="at">col =</span> <span class="st">"state_county_code"</span>, state_code, county_code, <span class="at">sep =</span> <span class="st">"-"</span>, <span class="at">remove =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">unite</span>(<span class="at">col =</span> <span class="st">"defining_site"</span>, state_county_code, site_number, <span class="at">sep =</span> <span class="st">"-"</span>, <span class="at">remove =</span> <span class="cn">FALSE</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Filter aqs_sites to only California and write into csv place into ArcGIS online</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filter to aqs_sites just to California</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>aqs_sites_ca <span class="ot">&lt;-</span> aqs_sites <span class="sc">|&gt;</span> </span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(state_name <span class="sc">==</span> <span class="st">"California"</span>)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>aqs_sites_ca <span class="sc">|&gt;</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(Datum, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filter to aqs_sites just to California</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>aqs_sites_ca <span class="ot">&lt;-</span> aqs_sites <span class="sc">|&gt;</span> </span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(state_name <span class="sc">==</span> <span class="st">"California"</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>aqs_sites_ca <span class="sc">|&gt;</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(Datum, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Datum   n
 1 WGS84 933
 2 NAD83 109</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>aqs_sites_ca_WGS84 <span class="ot">&lt;-</span> aqs_sites_ca <span class="sc">|&gt;</span> </span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(Datum <span class="sc">==</span> <span class="st">"WGS84"</span>)</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>aqs_sites_ca_NAD83 <span class="ot">&lt;-</span> aqs_sites_ca <span class="sc">|&gt;</span> </span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(Datum <span class="sc">==</span> <span class="st">"NAD83"</span>)</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>aqs_sites_ca_WGS84 <span class="ot">&lt;-</span> aqs_sites_ca_WGS84 <span class="sc">|&gt;</span> </span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(defining_site, land_use, Latitude, Longitude)</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>aqs_sites_ca_NAD83 <span class="ot">&lt;-</span> aqs_sites_ca_NAD83 <span class="sc">|&gt;</span> </span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(defining_site, land_use, Latitude, Longitude)</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Write aqs sites to csv to put into arcGIS online</span></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(aqs_sites_ca_WGS84, <span class="st">"aqs_sites_ca_WGS84.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(aqs_sites_ca_NAD83, <span class="st">"aqs_sites_ca_NAD83.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>aqs_sites_ca_WGS84 <span class="ot">&lt;-</span> aqs_sites_ca <span class="sc">|&gt;</span> </span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(Datum <span class="sc">==</span> <span class="st">"WGS84"</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>aqs_sites_ca_NAD83 <span class="ot">&lt;-</span> aqs_sites_ca <span class="sc">|&gt;</span> </span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(Datum <span class="sc">==</span> <span class="st">"NAD83"</span>)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>aqs_sites_ca_WGS84 <span class="ot">&lt;-</span> aqs_sites_ca_WGS84 <span class="sc">|&gt;</span> </span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(defining_site, land_use, Latitude, Longitude)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>aqs_sites_ca_NAD83 <span class="ot">&lt;-</span> aqs_sites_ca_NAD83 <span class="sc">|&gt;</span> </span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(defining_site, land_use, Latitude, Longitude)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Write aqs sites to csv to put into arcGIS online</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(aqs_sites_ca_WGS84, <span class="st">"aqs_sites_ca_WGS84.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(aqs_sites_ca_NAD83, <span class="st">"aqs_sites_ca_NAD83.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Read back in aqs sites from physiographic ArcGIS join</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read back in aqs sites over physiographic regions</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>aqs_sites_physiographic <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/aqs_sites_physiographic.csv"</span>)</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Filter aqs_sites to just state_county, land_use</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>aqs_sites_id <span class="ot">&lt;-</span> aqs_sites_physiographic <span class="sc">|&gt;</span> </span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(defining_site, land_use, SECTION_) <span class="sc">|&gt;</span> </span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">physiographic_region =</span> <span class="st">"SECTION_"</span>)</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove unknown and blank land use, also blighted and military (only 1 of each)</span></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>aqs_sites_id <span class="ot">&lt;-</span> aqs_sites_id <span class="sc">|&gt;</span> </span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(land_use <span class="sc">!=</span> <span class="st">"UNKNOWN"</span> <span class="sc">&amp;</span> land_use <span class="sc">!=</span> <span class="st">""</span> <span class="sc">&amp;</span> land_use <span class="sc">!=</span> <span class="st">"BLIGHTED AREAS"</span> <span class="sc">&amp;</span> land_use <span class="sc">!=</span> <span class="st">"MILITARY RESERVATION"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read back in aqs sites over physiographic regions</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>aqs_sites_physiographic <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/aqs_sites_physiographic.csv"</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Filter aqs_sites to just state_county, land_use</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>aqs_sites_id <span class="ot">&lt;-</span> aqs_sites_physiographic <span class="sc">|&gt;</span> </span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(defining_site, land_use, SECTION_) <span class="sc">|&gt;</span> </span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">physiographic_region =</span> <span class="st">"SECTION_"</span>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove unknown and blank land use, also blighted and military (only 1 of each)</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>aqs_sites_id <span class="ot">&lt;-</span> aqs_sites_id <span class="sc">|&gt;</span> </span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(land_use <span class="sc">!=</span> <span class="st">"UNKNOWN"</span> <span class="sc">&amp;</span> land_use <span class="sc">!=</span> <span class="st">""</span> <span class="sc">&amp;</span> land_use <span class="sc">!=</span> <span class="st">"BLIGHTED AREAS"</span> <span class="sc">&amp;</span> land_use <span class="sc">!=</span> <span class="st">"MILITARY RESERVATION"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Add year column and join aqi_sites to all_aqi_daily</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create year column</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>all_aqi_daily <span class="ot">&lt;-</span> all_aqi_daily <span class="sc">|&gt;</span> </span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">substr</span>(Date, <span class="dv">1</span>, <span class="dv">4</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">as.double</span>(year))</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Mean AQI by year AND defining site</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>all_aqi_annual_average <span class="ot">&lt;-</span> all_aqi_daily <span class="sc">|&gt;</span> </span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year, Defining.Site) <span class="sc">|&gt;</span></span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">site_avg =</span> <span class="fu">mean</span>(AQI, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create year column</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>all_aqi_daily <span class="ot">&lt;-</span> all_aqi_daily <span class="sc">|&gt;</span> </span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">substr</span>(Date, <span class="dv">1</span>, <span class="dv">4</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">as.double</span>(year))</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Mean AQI by year AND defining site</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>all_aqi_annual_average <span class="ot">&lt;-</span> all_aqi_daily <span class="sc">|&gt;</span> </span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year, Defining.Site) <span class="sc">|&gt;</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">site_avg =</span> <span class="fu">mean</span>(AQI, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`summarise()` has regrouped the output.
 ℹ Summaries were computed grouped by year and Defining.Site.
@@ -403,21 +409,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 ℹ Use `summarise(.by = c(year, Defining.Site))` for per-operation grouping
   (`?dplyr::dplyr_by`) instead.</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Join land use</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>all_aqi_annual_average <span class="ot">&lt;-</span> all_aqi_annual_average <span class="sc">|&gt;</span> </span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">defining_site =</span> <span class="st">"Defining.Site"</span>)</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>all_aqi_annual_average <span class="ot">&lt;-</span> <span class="fu">inner_join</span>(all_aqi_annual_average, aqs_sites_id, <span class="at">by =</span> <span class="fu">join_by</span>(defining_site))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Join land use</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>all_aqi_annual_average <span class="ot">&lt;-</span> all_aqi_annual_average <span class="sc">|&gt;</span> </span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">defining_site =</span> <span class="st">"Defining.Site"</span>)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>all_aqi_annual_average <span class="ot">&lt;-</span> <span class="fu">inner_join</span>(all_aqi_annual_average, aqs_sites_id, <span class="at">by =</span> <span class="fu">join_by</span>(defining_site))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># All land use categories</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(all_aqi_annual_average<span class="sc">$</span>land_use)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># All land use categories</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(all_aqi_annual_average<span class="sc">$</span>land_use)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "COMMERCIAL"   "RESIDENTIAL"  "INDUSTRIAL"   "MOBILE"       "AGRICULTURAL"
 [6] "FOREST"       "DESERT"      </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># All physiographic regions</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(all_aqi_annual_average<span class="sc">$</span>physiographic_region)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># All physiographic regions</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(all_aqi_annual_average<span class="sc">$</span>physiographic_region)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "Coast Ranges-South"            "Central Valley"               
  [3] "Sierra Nevada"                 "Coast Ranges-North"           
@@ -430,12 +436,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Let’s visualize our data against each variable:</p>
 <p>AQI vs land use</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create jitter plot</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(all_aqi_annual_average, <span class="fu">aes</span>(<span class="at">x =</span> land_use, <span class="at">y =</span> site_avg)) <span class="sc">+</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">alpha =</span> <span class="fl">0.9</span>, <span class="at">width =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"AQI vs Land use (1980-2026)"</span>, <span class="at">x =</span> <span class="st">"Land Use"</span>, <span class="at">y =</span> <span class="st">"Average AQI"</span>,) <span class="sc">+</span></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>, <span class="at">vjust =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create jitter plot</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(all_aqi_annual_average, <span class="fu">aes</span>(<span class="at">x =</span> land_use, <span class="at">y =</span> site_avg)) <span class="sc">+</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">alpha =</span> <span class="fl">0.9</span>, <span class="at">width =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"AQI vs Land use (1980-2026)"</span>, <span class="at">x =</span> <span class="st">"Land Use"</span>, <span class="at">y =</span> <span class="st">"Average AQI"</span>,) <span class="sc">+</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>, <span class="at">vjust =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -446,12 +452,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>AQI vs Physiographic region</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create jitter plot</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(all_aqi_annual_average, <span class="fu">aes</span>(<span class="at">x =</span> physiographic_region, <span class="at">y =</span> site_avg)) <span class="sc">+</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">alpha =</span> <span class="fl">0.9</span>, <span class="at">width =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"AQI vs Physiographic Region (1980-2026)"</span>, <span class="at">x =</span> <span class="st">"Physiographic Region"</span>, <span class="at">y =</span> <span class="st">"Average AQI"</span>,) <span class="sc">+</span></span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>, <span class="at">vjust =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create jitter plot</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(all_aqi_annual_average, <span class="fu">aes</span>(<span class="at">x =</span> physiographic_region, <span class="at">y =</span> site_avg)) <span class="sc">+</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">alpha =</span> <span class="fl">0.9</span>, <span class="at">width =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"AQI vs Physiographic Region (1980-2026)"</span>, <span class="at">x =</span> <span class="st">"Physiographic Region"</span>, <span class="at">y =</span> <span class="st">"Average AQI"</span>,) <span class="sc">+</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>, <span class="at">vjust =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -462,12 +468,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>AQI vs Year</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create jitter plot</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(all_aqi_annual_average, <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> site_avg)) <span class="sc">+</span></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">alpha =</span> <span class="fl">0.9</span>, <span class="at">width =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"AQI vs Year"</span>, <span class="at">x =</span> <span class="st">"Year"</span>, <span class="at">y =</span> <span class="st">"Average AQI"</span>,) <span class="sc">+</span></span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">90</span>, <span class="at">hjust =</span> <span class="dv">1</span>, <span class="at">vjust =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create jitter plot</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(all_aqi_annual_average, <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> site_avg)) <span class="sc">+</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">alpha =</span> <span class="fl">0.9</span>, <span class="at">width =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"AQI vs Year"</span>, <span class="at">x =</span> <span class="st">"Year"</span>, <span class="at">y =</span> <span class="st">"Average AQI"</span>,) <span class="sc">+</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">90</span>, <span class="at">hjust =</span> <span class="dv">1</span>, <span class="at">vjust =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -484,24 +490,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>AQI ~ Gamma(μ,α) log(μ) = B0 + B1(Year) + B2(Land use) + B3() ??????</p>
 <p>Make additive vs interactive model and run ANOVA test</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Coerce the one observation of 0 into extremely small positive number</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>all_aqi_annual_average<span class="sc">$</span>site_avg[all_aqi_annual_average<span class="sc">$</span>site_avg <span class="sc">==</span> <span class="dv">0</span>] <span class="ot">&lt;-</span> <span class="fl">0.01</span></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit into additive model</span></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>aqi_gamma_additive <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    site_avg <span class="sc">~</span> year <span class="sc">+</span> land_use <span class="sc">+</span> physiographic_region,</span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">family =</span> <span class="fu">Gamma</span>(<span class="at">link =</span> <span class="st">"log"</span>),</span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> all_aqi_annual_average</span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit into interactive model</span></span>
-<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>aqi_gamma_interactive <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
-<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>    site_avg <span class="sc">~</span> year <span class="sc">*</span> land_use <span class="sc">+</span> physiographic_region,</span>
-<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">family =</span> <span class="fu">Gamma</span>(<span class="at">link =</span> <span class="st">"log"</span>),</span>
-<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> all_aqi_annual_average</span>
-<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(aqi_gamma_additive, aqi_gamma_interactive)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Coerce the one observation of 0 into extremely small positive number</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>all_aqi_annual_average<span class="sc">$</span>site_avg[all_aqi_annual_average<span class="sc">$</span>site_avg <span class="sc">==</span> <span class="dv">0</span>] <span class="ot">&lt;-</span> <span class="fl">0.01</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit into additive model</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>aqi_gamma_additive <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    site_avg <span class="sc">~</span> year <span class="sc">+</span> land_use <span class="sc">+</span> physiographic_region,</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">family =</span> <span class="fu">Gamma</span>(<span class="at">link =</span> <span class="st">"log"</span>),</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> all_aqi_annual_average</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit into interactive model</span></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>aqi_gamma_interactive <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>    site_avg <span class="sc">~</span> year <span class="sc">*</span> land_use <span class="sc">+</span> physiographic_region,</span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">family =</span> <span class="fu">Gamma</span>(<span class="at">link =</span> <span class="st">"log"</span>),</span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> all_aqi_annual_average</span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(aqi_gamma_additive, aqi_gamma_interactive)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Analysis of Deviance Table
 
@@ -517,7 +523,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <p>Our ANOVA test gave us an F statistic of 5.5357 and p value of 0.000009837</p>
 <p>What does written linear model look like? How to interpret results?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">summary</span>(aqi_gamma_additive))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">summary</span>(aqi_gamma_additive))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                                                      Estimate   Std. Error
 (Intercept)                                       12.564823411 0.9594679760
@@ -560,7 +566,7 @@ physiographic_regionSierra Nevada                 -11.8660165  3.649045e-32
 physiographic_regionSouth Coast/Peninsular Ranges  -1.9232194  5.449364e-02
 physiographic_regionTransverse Ranges              -5.7641515  8.561389e-09</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">summary</span>(aqi_gamma_interactive))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">summary</span>(aqi_gamma_interactive))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                                                       Estimate  Std. Error
 (Intercept)                                        7.1366350631 2.675064449
@@ -616,6 +622,45 @@ year:land_useMOBILE                                 0.2623033  7.930954e-01
 year:land_useRESIDENTIAL                           -3.5009855  4.664770e-04</code></pre>
 </div>
 </div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Integrates interaction of land use and time</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Combines multiple coeffien</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>land_use_trends <span class="ot">&lt;-</span> <span class="fu">emtrends</span>(aqi_gamma_interactive, <span class="sc">~</span> land_use, <span class="at">var =</span> <span class="st">"year"</span>)</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>land_use_trends <span class="sc">|&gt;</span> </span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">land_use =</span> <span class="fu">fct_reorder</span>(land_use, year.trend)) <span class="sc">|&gt;</span> </span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(year.trend, land_use)) <span class="sc">+</span></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_pointrange</span>(<span class="fu">aes</span>(<span class="at">xmin =</span> lower.CL, <span class="at">xmax =</span> upper.CL))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="AQILandUseBlog_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparing the expected AQI across land uses in 1980 and 2026</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>land_use_expected <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(aqi_gamma_interactive, </span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="sc">~</span> land_use <span class="sc">|</span> year, </span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="at">at =</span> <span class="fu">list</span>(<span class="at">year =</span> <span class="fu">c</span>(<span class="dv">1980</span>, <span class="dv">2026</span>)))</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>land_use_expected <span class="sc">|&gt;</span> </span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">land_use =</span> <span class="fu">fct_reorder</span>(land_use, emmean),</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">aqi_mean =</span> <span class="fu">exp</span>(emmean),</span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">aqi_lwr =</span> <span class="fu">exp</span>(lower.CL),</span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">aqi_upr =</span> <span class="fu">exp</span>(upper.CL)) <span class="sc">|&gt;</span> </span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(land_use, aqi_mean)) <span class="sc">+</span></span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_pointrange</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> aqi_lwr, <span class="at">ymax =</span> aqi_upr)) <span class="sc">+</span></span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_grid</span>(<span class="at">cols =</span> <span class="fu">vars</span>(year)) <span class="sc">+</span></span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">90</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="AQILandUseBlog_files/figure-html/unnamed-chunk-13-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The trend of resdiential category is built from 2 coef: year and residential residential:year</p>
 
 
 </section>
